@@ -9,7 +9,7 @@ import { Opcao, Opcoes, Simula, estadoDe, pagina, vitrine } from "./Opcoes"
 const tamanhos = ["sm", "default"] as const
 type Tamanho = (typeof tamanhos)[number]
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 const formas = { pix: "Pix", boleto: "Boleto", cartao: "Cartão de crédito" } as const
 type Forma = keyof typeof formas
 const icones = { pix: QrCodeIcon, boleto: BanknoteIcon, cartao: CreditCardIcon }
@@ -94,10 +94,10 @@ export const Estados: Story = {
   render: () => (
     <Opcoes>
       <Opcao nome="Empty">{selecao(base)}</Opcao>
-      <Opcao nome="Filled">{selecao({ ...base, valor: "pix" })}</Opcao>
       <Opcao nome="Focus"><Simula estado="Focus" so="[data-slot=select-trigger]">{selecao(base)}</Simula></Opcao>
-      <Opcao nome="Disabled">{selecao({ ...base, disabled: true })}</Opcao>
+      <Opcao nome="Filled">{selecao({ ...base, valor: "pix" })}</Opcao>
       <Opcao nome="Invalid">{selecao({ ...base, invalido: true })}</Opcao>
+      <Opcao nome="Disabled">{selecao({ ...base, disabled: true })}</Opcao>
     </Opcoes>
   ),
 }

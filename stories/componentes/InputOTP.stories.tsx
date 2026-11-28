@@ -13,7 +13,7 @@ const padroes = { "Só números": REGEXP_ONLY_DIGITS, "Números e letras": REGEX
 type Padrao = keyof typeof padroes
 
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte. O Focus do Figma é o quadrado da vez, que aparece ao clicar.
-const estados = ["Default", "Disabled", "Invalid"] as const
+const estados = ["Default", "Invalid", "Disabled"] as const
 
 type Dados = { divisao: Divisao; padrao: Padrao; valor: string; disabled?: boolean; invalido?: boolean }
 type Controles = Omit<Dados, "disabled" | "invalido"> & { estado: (typeof estados)[number] }
@@ -89,8 +89,8 @@ export const Estados: Story = {
     <Opcoes larga>
       <Opcao nome="Empty"><Codigo {...base} /></Opcao>
       <Opcao nome="Filled"><Codigo {...base} valor="123456" /></Opcao>
-      <Opcao nome="Disabled"><Codigo {...base} valor="123" disabled /></Opcao>
       <Opcao nome="Invalid"><Codigo {...base} valor="123456" invalido /></Opcao>
+      <Opcao nome="Disabled"><Codigo {...base} valor="123" disabled /></Opcao>
     </Opcoes>
   ),
 }

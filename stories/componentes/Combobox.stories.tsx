@@ -35,7 +35,7 @@ type Lado = (typeof lados)[number]
 const alinhamentos = ["start", "center", "end"] as const
 type Alinhamento = (typeof alinhamentos)[number]
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 
 type Controles = { aberto: boolean; side: Lado; align: Alinhamento; agrupado: boolean; seta: boolean; limpar: boolean; campoTipo: "Input" | "Chips"; estado: (typeof estados)[number] }
 

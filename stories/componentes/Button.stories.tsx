@@ -150,11 +150,11 @@ export const Estados: Story = {
   render: () => (
     <Opcoes>
       {interacoes.map((e) => <Opcao key={e} nome={e}><Simula estado={e}><Button>Button</Button></Simula></Opcao>)}
+      <Opcao nome="Expanded"><Button variant="outline" aria-expanded>Button</Button></Opcao>
+      <Opcao nome="Invalid"><Button variant="outline" aria-invalid>Button</Button></Opcao>
       <Opcao nome="Disabled"><Button disabled>Button</Button></Opcao>
       <Opcao nome="Loading"><Button disabled><Spinner data-icon="inline-start" /> Button</Button></Opcao>
       <Opcao nome="Loading · inline-end"><Button disabled>Button <Spinner data-icon="inline-end" /></Button></Opcao>
-      <Opcao nome="Invalid"><Button variant="outline" aria-invalid>Button</Button></Opcao>
-      <Opcao nome="Expanded"><Button variant="outline" aria-expanded>Button</Button></Opcao>
     </Opcoes>
   ),
 }

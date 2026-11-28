@@ -15,7 +15,7 @@ type Conteudo = (typeof conteudos)[number]
 const tamanhosBotao = ["xs", "icon-sm"] as const
 type TamanhoBotao = (typeof tamanhosBotao)[number]
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 const controle = "[data-slot=input-group-control]"
 
 type Controles = { campo: "Input" | "Textarea"; align: Posicao; conteudo: Conteudo; tamanhoBotao: TamanhoBotao; estado: (typeof estados)[number] }
@@ -84,8 +84,8 @@ export const Estados: Story = {
     <Opcoes larga>
       <Opcao nome="Default"><div className="w-full">{grupo(base)}</div></Opcao>
       <Opcao nome="Focus"><div className="w-full"><Simula estado="Focus" so={controle}>{grupo(base)}</Simula></div></Opcao>
-      <Opcao nome="Disabled"><div className="w-full">{grupo({ ...base, disabled: true })}</div></Opcao>
       <Opcao nome="Invalid"><div className="w-full">{grupo({ ...base, invalido: true })}</div></Opcao>
+      <Opcao nome="Disabled"><div className="w-full">{grupo({ ...base, disabled: true })}</div></Opcao>
     </Opcoes>
   ),
 }
