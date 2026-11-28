@@ -12,7 +12,7 @@ const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
 type Controles = { placeholder: string; valor: string; estado: (typeof estados)[number] }
 
 const meta = {
-  title: "Componentes/Textarea",
+  title: "Componentes/Formulários/Textarea",
   // O que se digita na amostra atualiza o controle Value, e o controle atualiza a amostra.
   render: function Amostra({ placeholder, valor, estado }) {
     const [, atualizar] = useArgs<Controles>()

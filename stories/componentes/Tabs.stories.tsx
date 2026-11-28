@@ -24,7 +24,7 @@ const abas = ({ variant, orientation, disabled }: Partial<Controles> & { disable
 )
 
 const meta = {
-  title: "Componentes/Tabs",
+  title: "Componentes/Navegação/Tabs",
   render: ({ variant, orientation, icone, estado }) => (
     <Tabs key={estado} defaultValue={estado === "Active" ? "boleto" : "pix"} orientation={orientation === "horizontal" ? undefined : orientation}>
       <TabsList variant={variant === "default" ? undefined : variant}>

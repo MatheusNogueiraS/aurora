@@ -20,7 +20,7 @@ type Controles = { orientation: Orientacao; pinos: Pinos; estado: (typeof estado
 const moldura = (orientacao: Orientacao, slider: ReactNode) => <div className={orientacao === "vertical" ? "h-40" : "w-full min-w-48"}>{slider}</div>
 
 const meta = {
-  title: "Componentes/Slider",
+  title: "Componentes/Formulários/Slider",
   render: ({ orientation, pinos, estado }) => (
     <Slider key={pinos} defaultValue={[...valores[pinos]]} orientation={orientation === "horizontal" ? undefined : orientation} disabled={estado === "Disabled" || undefined} aria-label="Volume" />
   ),

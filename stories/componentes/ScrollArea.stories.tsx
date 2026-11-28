@@ -37,7 +37,7 @@ const galeria = (
 )
 
 const meta = {
-  title: "Componentes/ScrollArea",
+  title: "Componentes/Layout/ScrollArea",
   render: ({ orientacao }) => (orientacao === "vertical" ? lista : galeria),
   parameters: pagina("Área com rolagem própria e uma barra fina no lugar da barra do navegador. A altura ou a largura vem da classe: o que passar dela rola.", "/fotos/capa.png"),
   argTypes: {

@@ -66,7 +66,7 @@ function SeletorDeData() {
 }
 
 const meta = {
-  title: "Componentes/Calendar",
+  title: "Componentes/Formulários/Calendar",
   render: (args) => <Calendario {...args} />,
   parameters: pagina("Calendário para escolher um dia, um período ou vários dias. Usa o react-day-picker; a língua vem de `locale` (aqui, `ptBR` do date-fns). Os dias são botões `ghost`; o escolhido ganha o fundo `brand`. A página mostra sempre novembro de 2026."),
   argTypes: {

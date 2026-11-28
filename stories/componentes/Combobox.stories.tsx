@@ -90,7 +90,7 @@ function Multiplo({ aberto, open, onOpenChange }: { aberto?: boolean; open?: boo
 }
 
 const meta = {
-  title: "Componentes/Combobox",
+  title: "Componentes/Formulários/Combobox",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto, campoTipo, ...args }) {
     const [, atualizar] = useArgs<Controles>()

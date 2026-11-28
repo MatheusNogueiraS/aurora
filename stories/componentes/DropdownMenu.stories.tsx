@@ -66,7 +66,7 @@ function FocaItem({ indice }: { indice: number }) {
 }
 
 const meta = {
-  title: "Componentes/DropdownMenu",
+  title: "Componentes/Menus e sobreposições/DropdownMenu",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto, side, align, ...props }) {
     const [, atualizar] = useArgs<Controles>()

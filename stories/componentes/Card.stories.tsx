@@ -32,7 +32,7 @@ const cartao = ({ size, imagem, titulo, descricao, acao, conteudo, slot, rodape,
 const base: Controles = { size: "default", imagem: false, titulo: "Plano Pro", descricao: true, acao: false, conteudo: true, slot: false, rodape: true, divisoria: false }
 
 const meta = {
-  title: "Componentes/Card",
+  title: "Componentes/Layout/Card",
   render: cartao,
   parameters: pagina("Superfície que agrupa um assunto: título, conteúdo e ações. A largura vem do pai. Cada parte que entra (`CardHeader`, `CardContent`, `CardFooter`) tem o mesmo recuo lateral.", "/fotos/capa.png"),
   argTypes: {

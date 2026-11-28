@@ -20,7 +20,7 @@ const exemplos: Record<Variante, [NomeIcone, string, string]> = {
 type Controles = { variant: Variante; icone: "Nenhum" | NomeIcone; titulo: string; descricao: boolean; textoDescricao: string; acao: boolean }
 
 const meta = {
-  title: "Componentes/Alert",
+  title: "Componentes/Feedback/Alert",
   render: ({ variant, icone, titulo, descricao, textoDescricao, acao }) => {
     const Icone = icone === "Nenhum" ? null : icones[icone]
     return (

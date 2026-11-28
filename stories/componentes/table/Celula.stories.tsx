@@ -40,7 +40,7 @@ const base: Controles = { tipo: "Head", texto: "Valor", apoio: "CPF •••.45
 const ordenavel = { if: { arg: "acao", eq: "Ordenável" } }
 
 const meta = {
-  title: "Componentes/Table/Célula",
+  title: "Componentes/Exibição de dados/Table/Célula",
   // Clicar para ordenar na amostra atualiza o controle Ordem.
   render: function Amostra(args) {
     const [, atualizar] = useArgs<Controles>()

@@ -18,7 +18,7 @@ const foto = portrait("#fa6300", "AS")
 type Controles = { size: Tamanho; imagem: boolean; iniciais: string; selo: (typeof selos)[number]; cor: keyof typeof cores }
 
 const meta = {
-  title: "Componentes/Avatar",
+  title: "Componentes/Exibição de dados/Avatar",
   render: ({ size, imagem, iniciais, selo, cor }) => {
     const Icone = selo === "Nenhum" || selo === "Ponto" ? null : icones[selo]
     return (

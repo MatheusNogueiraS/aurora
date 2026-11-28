@@ -53,7 +53,7 @@ const selecao = (args: Omit<Controles, "aberto" | "estado"> & { disabled?: boole
 const base = { size: "default" as Tamanho, valor: "Nenhum" as const, grupos: false, icones: false, alinhar: true, itemDesabilitado: false }
 
 const meta = {
-  title: "Componentes/Select",
+  title: "Componentes/Formulários/Select",
   // Abrir, fechar e escolher na amostra atualiza os controles Open e Valor.
   render: function Amostra({ aberto, ...args }) {
     const [, atualizar] = useArgs<Controles>()

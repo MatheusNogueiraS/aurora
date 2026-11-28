@@ -37,7 +37,7 @@ const vazio = ({ midia, tipoMidia, titulo, descricao, acoes, fundo }: Controles)
 const base: Controles = { midia: true, tipoMidia: "icon", titulo: "Nenhum projeto ainda", descricao: true, acoes: true, fundo: "none" }
 
 const meta = {
-  title: "Componentes/Empty",
+  title: "Componentes/Feedback/Empty",
   render: vazio,
   parameters: pagina("Tela vazia: explica por que não há nada e sugere o próximo passo. Preenche o pai e centraliza o conteúdo.", "/fotos/ana.png"),
   argTypes: {

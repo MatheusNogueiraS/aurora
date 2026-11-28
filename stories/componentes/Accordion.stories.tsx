@@ -28,7 +28,7 @@ const lista = ({ multiple = false, disabled = false, abertos = ["pix"] }: { mult
 )
 
 const meta = {
-  title: "Componentes/Accordion",
+  title: "Componentes/Layout/Accordion",
   render: ({ multiple, estado }) => lista({ multiple, disabled: estado === "Disabled" }),
   parameters: pagina("Lista de perguntas que abrem e fecham a resposta. Não tem Type nem Size: a largura preenche o pai. No estilo do projeto (luma), a borda já vem no Accordion, então o modelo Borders do shadcn é o próprio Basic daqui, e o modelo Card fica de fora: ele pede um Accordion sem borda dentro do Card, que o código não tem."),
   argTypes: {

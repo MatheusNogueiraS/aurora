@@ -29,7 +29,7 @@ const base = { side: "right" as Lado, titulo: "Editar perfil", descricao: true, 
 const aberto = (props: Omit<Controles, "aberto">) => <Sheet defaultOpen><SheetTrigger render={<Button variant="outline" />}>Abrir</SheetTrigger>{painel(props)}</Sheet>
 
 const meta = {
-  title: "Componentes/Sheet",
+  title: "Componentes/Menus e sobreposições/Sheet",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto: open, ...props }) {
     const [, atualizar] = useArgs<Controles>()

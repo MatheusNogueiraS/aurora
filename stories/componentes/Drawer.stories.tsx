@@ -53,7 +53,7 @@ const aberto = ({ swipeDirection, alca, modal, ...resto }: Omit<Controles, "aber
 )
 
 const meta = {
-  title: "Componentes/Drawer",
+  title: "Componentes/Menus e sobreposições/Drawer",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto: open, swipeDirection, alca, modal, ...resto }) {
     const [, atualizar] = useArgs<Controles>()

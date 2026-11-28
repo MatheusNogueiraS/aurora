@@ -88,7 +88,7 @@ function botao({ variant, size, texto, iconeEsquerda, iconeDireita, soIcone, lar
 }
 
 const meta = {
-  title: "Componentes/Button",
+  title: "Componentes/Ações/Button",
   render: botao,
   parameters: pagina("Dispara uma ação. A amostra abaixo fica fixa: use os controles para transformá-la em qualquer botão desta página. Em **Show code** aparece o código real, com as propriedades que o `Button` recebe. O modelo Rounded do shadcn é o formato de sempre daqui: o botão já é arredondado."),
   argTypes: {

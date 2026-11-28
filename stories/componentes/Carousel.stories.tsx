@@ -57,7 +57,7 @@ function ComContagem() {
 }
 
 const meta = {
-  title: "Componentes/Carousel",
+  title: "Componentes/Exibição de dados/Carousel",
   render: (args) => carrossel(args),
   parameters: pagina("Fila de slides que se passa com as setas, arrastando ou pelo teclado. Usa o Embla Carousel; as opções dele entram em `opts`. As setas são `Button` redondos, fora da área dos slides, e aceitam o `variant` e o `size` do Button (o padrão é `outline` e `icon-sm`)."),
   argTypes: {

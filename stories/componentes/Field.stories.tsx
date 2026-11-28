@@ -97,7 +97,7 @@ const campo = ({ orientation, controle, estado, nomeVisivel, rotulo, descricao, 
 const base: Controles = { orientation: "vertical", controle: "Input", estado: "Default", nomeVisivel: true, rotulo: "", descricao: true, emCima: false }
 
 const meta = {
-  title: "Componentes/Field",
+  title: "Componentes/Formulários/Field",
   render: (args) => campo(args),
   parameters: pagina("Junta o nome, o controle, a descrição e o erro de um campo de formulário, com os espaços certos entre eles. O `FieldLabel` liga o nome ao controle pelo `htmlFor`. `FieldSet` e `FieldGroup` organizam vários campos. As histórias **Exemplo** repetem, com os nossos tokens, os exemplos da documentação do shadcn."),
   argTypes: {

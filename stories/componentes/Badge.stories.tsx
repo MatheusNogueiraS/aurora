@@ -12,7 +12,7 @@ const estados = ["Default", "Hover", "Invalid"] as const
 type Controles = { variant: (typeof variantes)[number]; texto: string; estado: (typeof estados)[number] }
 
 const meta = {
-  title: "Componentes/Badge",
+  title: "Componentes/Exibição de dados/Badge",
   render: ({ variant, texto, estado }) => (
     <Badge variant={variant === "default" ? undefined : variant} aria-invalid={estado === "Invalid" || undefined}>{texto}</Badge>
   ),

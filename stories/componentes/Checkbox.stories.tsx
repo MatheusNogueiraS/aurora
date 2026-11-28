@@ -13,7 +13,7 @@ const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
 type Controles = { checked: boolean; estado: (typeof estados)[number] }
 
 const meta = {
-  title: "Componentes/Checkbox",
+  title: "Componentes/Formulários/Checkbox",
   // O clique na amostra atualiza o controle Checked, e o controle atualiza a amostra.
   render: function Amostra({ checked, estado }) {
     const [, atualizar] = useArgs<Controles>()

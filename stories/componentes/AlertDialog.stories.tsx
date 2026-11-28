@@ -29,7 +29,7 @@ const base = { size: "default" as Tamanho, midia: false, titulo: "Excluir a cont
 const aberta = (props: Omit<Controles, "aberto">) => <AlertDialog defaultOpen><AlertDialogTrigger render={<Button variant="outline" />}>Abrir</AlertDialogTrigger>{janela(props)}</AlertDialog>
 
 const meta = {
-  title: "Componentes/AlertDialog",
+  title: "Componentes/Menus e sobreposições/AlertDialog",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto, ...props }) {
     const [, atualizar] = useArgs<Controles>()

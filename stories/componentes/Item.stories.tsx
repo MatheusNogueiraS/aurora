@@ -70,7 +70,7 @@ const item = ({ variant, size, midia, titulo, descricao, acao, selecao, marcado,
 const base = { variant: "outline" as Variante, size: "default" as Tamanho, midia: "icon" as Midia, titulo: "Alerta de segurança", descricao: "Embaixo" as Descricao, acao: "Texto" as Acao, selecao: "Nenhuma" as Selecao, marcado: false, comoLink: false }
 
 const meta = {
-  title: "Componentes/Item",
+  title: "Componentes/Exibição de dados/Item",
   render: (args) => item(args),
   parameters: pagina("Linha de lista com mídia, título, descrição e ações, como um aviso, um contato ou um arquivo. A largura preenche o pai. `ItemGroup` empilha vários; `ItemSeparator` os separa.", "/fotos/capa.png"),
   argTypes: {

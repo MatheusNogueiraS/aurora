@@ -17,7 +17,7 @@ const campos = (
 )
 
 const meta = {
-  title: "Componentes/Dialog",
+  title: "Componentes/Menus e sobreposições/Dialog",
   // Abrir e fechar a janela na amostra atualiza o controle Open.
   render: function Amostra({ aberto, titulo, descricao, textoDescricao, formulario, slot, fechar, rodape, fecharRodape }) {
     const [, atualizar] = useArgs<Controles>()

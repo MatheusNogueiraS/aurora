@@ -36,7 +36,7 @@ const tabela = (args: Controles) => <Tabela key={`${args.selecionada}-${args.lin
 const base: Controles = { colunas: 4, linhas: 4, cabecalho: true, selecao: false, acoes: false, rodape: true, legenda: true, selecionada: false }
 
 const meta = {
-  title: "Componentes/Table/Tabela",
+  title: "Componentes/Exibição de dados/Table/Tabela",
   render: (args) => <div className="w-2xl max-w-full">{tabela(args)}</div>,
   parameters: pagina("`Table`: uma linha de cabeçalho, o corpo com as linhas, o rodapé e a legenda, montados com as páginas Linha e Célula. A tabela só recebe Linhas, sem slot para outros componentes: o cabeçalho, o corpo e o rodapé são feitos de Linhas, e as Linhas, de Células. O texto é monoespaçado (`text-mono-sm`), para os números alinharem. A largura preenche o pai e, se faltar espaço, a tabela rola para o lado. A amostra do topo junta os exemplos Demo, Footer e Actions do shadcn: ligue Rodapé, Legenda e Ações."),
   argTypes: {

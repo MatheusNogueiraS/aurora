@@ -8,7 +8,7 @@ import { Opcao, Opcoes, pagina, vitrine } from "./Opcoes"
 const formas = { rectangle: "h-4 w-48", circle: "size-(--size-4xl) rounded-full" } as const
 
 const meta = {
-  title: "Componentes/Skeleton",
+  title: "Componentes/Feedback/Skeleton",
   render: ({ forma }) => <Skeleton className={formas[forma]} />,
   parameters: pagina("Ocupa o lugar de um conteúdo que ainda está carregando, dentro de qualquer componente. Não tem Type, Size nem State: a forma vem do `className`, com a altura e a largura do que ele substitui."),
   argTypes: {

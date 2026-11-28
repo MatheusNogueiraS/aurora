@@ -41,7 +41,7 @@ const trilha = ({ niveis, comIcone, icone, reticencias }: Omit<Controles, "estad
 const base = { niveis: 3, comIcone: false, icone: "Home" as NomeIcone, reticencias: false }
 
 const meta = {
-  title: "Componentes/Breadcrumb",
+  title: "Componentes/Navegação/Breadcrumb",
   render: (args) => trilha(args),
   parameters: pagina("Mostra onde a página está dentro do site, do início até ela. Os níveis anteriores são links; o último é a página atual, sem link. Não tem Type nem Size."),
   argTypes: {

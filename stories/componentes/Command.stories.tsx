@@ -70,7 +70,7 @@ function PaletaEmJanela() {
 const base = { icones: true, atalhos: true, grupos: true, desabilitado: false, marcado: false }
 
 const meta = {
-  title: "Componentes/Command",
+  title: "Componentes/Menus e sobreposições/Command",
   // O que se digita na amostra atualiza o controle Search.
   render: function Amostra({ busca, ...args }) {
     const [, atualizar] = useArgs<Controles>()

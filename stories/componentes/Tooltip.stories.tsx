@@ -20,7 +20,7 @@ const dica = (side: Lado, texto: string, atalho = false) => (
 )
 
 const meta = {
-  title: "Componentes/Tooltip",
+  title: "Componentes/Menus e sobreposições/Tooltip",
   render: ({ side, texto, atalho }) => dica(side, texto, atalho),
   parameters: pagina("Dica curta que aparece ao passar o mouse ou focar um elemento, como um botão só com ícone. Não tem Type nem Size. Na amostra, ele fica sempre aberto."),
   argTypes: {
