@@ -82,7 +82,7 @@ function CardProduto({ produto: p }: { produto: Produto }) {
   const r = useRefino()
   const seguro = p.seguro && <Badge variant="secondary">Com seguro</Badge>
   return (
-    <Card size="sm" className={no ? "ring-success" : undefined}>
+    <Card size="sm" bordered className={no ? "ring-success" : undefined}>
       <CardHeader>
         <CardTitle className={no ? "flex items-center gap-(--gap-xs) text-success" : undefined}>
           {p.nome} {no && <><CircleCheckIcon className="size-(--size-md)" /><span className="sr-only">(no carrinho)</span></>}

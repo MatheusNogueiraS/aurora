@@ -14,7 +14,7 @@ type Largura = keyof typeof larguras
 type Controles = { orientation: Orientacao; largura: Largura; loop: boolean; justo: boolean; setas: boolean }
 
 const slide = (n: number) => (
-  <Card size="sm" className="shadow-none">
+  <Card size="sm" bordered className="shadow-none">
     <CardContent className="flex aspect-square items-center justify-center text-display-md">{n}</CardContent>
   </Card>
 )
