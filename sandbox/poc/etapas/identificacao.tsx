@@ -185,9 +185,7 @@ function ConsultaIn100Refinada() {
     <Card>
       <CardHeader>
         <CardTitle>Consulta ao INSS (IN100) <span className="text-body-sm text-muted">· opcional</span></CardTitle>
-        <CardDescription>
-          {etapa === "feita" ? "Benefício e margens conferidos com a IN100." : "Peça a autorização do cliente: envie um token para o celular dele (ou do representante) e confirme o código recebido."}
-        </CardDescription>
+        {etapa === "feita" && <CardDescription>Benefício e margens conferidos com a IN100.</CardDescription>}
         <CardAction>
           {etapa === "fechada" && <Button type="button" variant="outline" size="sm" onClick={() => setEtapa("celular")}>Consultar IN100</Button>}
           {etapa === "feita" && <Button type="button" variant="outline" size="sm" onClick={() => { setToken(""); setEtapa("celular") }}>Consultar de novo</Button>}
