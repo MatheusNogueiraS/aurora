@@ -183,10 +183,10 @@ function ConsultaIn100Refinada() {
   const aberta = etapa !== "fechada" && etapa !== "feita"
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className={etapa === "feita" ? undefined : "items-center"}>
         <CardTitle>Consulta ao INSS (IN100) <span className="text-body-sm text-muted">· opcional</span></CardTitle>
         {etapa === "feita" && <CardDescription>Benefício e margens conferidos com a IN100.</CardDescription>}
-        <CardAction>
+        <CardAction className={etapa === "feita" ? undefined : "row-span-1"}>
           {etapa === "fechada" && <Button type="button" variant="outline" size="sm" onClick={() => setEtapa("celular")}>Consultar IN100</Button>}
           {etapa === "feita" && <Button type="button" variant="outline" size="sm" onClick={() => { setToken(""); setEtapa("celular") }}>Consultar de novo</Button>}
           {aberta && <Button type="button" variant="ghost" size="icon" aria-label="Fechar consulta" onClick={() => setEtapa("fechada")}><XIcon /></Button>}
@@ -360,9 +360,9 @@ function Beneficio({ indice, matricula }: { indice: number; matricula: string })
   if (r)
     return (
       <Card>
-        <CardHeader>
+        <CardHeader className="items-center">
           <CardTitle>Benefício{a.matriculas.length > 1 && ` ${indice + 1}`}</CardTitle>
-          {remocao && <CardAction>{remocao}</CardAction>}
+          {remocao && <CardAction className="row-span-1">{remocao}</CardAction>}
         </CardHeader>
         <CardContent>
           <Secoes>
@@ -383,9 +383,9 @@ function Beneficio({ indice, matricula }: { indice: number; matricula: string })
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="items-center">
         <CardTitle>Benefício{a.matriculas.length > 1 && ` ${indice + 1}`}</CardTitle>
-        {remocao && <CardAction>{remocao}</CardAction>}
+        {remocao && <CardAction className="row-span-1">{remocao}</CardAction>}
       </CardHeader>
       <CardContent>
         <FieldGroup className="grid gap-(--gap-2xl) md:grid-cols-6">

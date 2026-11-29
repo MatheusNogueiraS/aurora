@@ -154,9 +154,9 @@ function Necessidades({ rotulo, atendida }: { rotulo: string; atendida?: boolean
       <FieldGroup>
         {ids.map((id, i) => (
           <Card key={id} size="sm" bordered>
-            <CardHeader>
+            <CardHeader className="items-center">
               <CardTitle>Necessidade {i + 1}</CardTitle>
-              {ids.length > 1 && <CardAction>{remover(id, i)}</CardAction>}
+              {ids.length > 1 && <CardAction className="row-span-1">{remover(id, i)}</CardAction>}
             </CardHeader>
             <CardContent>
               <FieldGroup>

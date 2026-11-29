@@ -35,9 +35,9 @@ export function Dados() {
       <Endereco />
       {a.matriculas.map((m) => <DadosBancarios key={m} matricula={m} />)}
       <Card size="sm">
-        <CardHeader>
+        <CardHeader className="items-center">
           <Titulo icone={LandmarkIcon}>Bancos conveniados</Titulo>
-          <CardAction>
+          <CardAction className="row-span-1">
             <Button type="button" variant="outline" size="sm" onClick={() => toast.add({ title: "Bancos conveniados", description: "O cadastro de convênio não faz parte desta POC." })}>Adicionar</Button>
           </CardAction>
         </CardHeader>
@@ -183,9 +183,9 @@ function DadosBancarios({ matricula }: { matricula: string }) {
   if (r)
     return (
       <Card>
-        <CardHeader>
+        <CardHeader className="items-center">
           <Titulo icone={LandmarkIcon}>Dados bancários</Titulo>
-          <CardAction><Badge variant="outline">Matrícula: {matricula}</Badge></CardAction>
+          <CardAction className="row-span-1"><Badge variant="outline">Matrícula: {matricula}</Badge></CardAction>
         </CardHeader>
         <CardContent>
           <Secoes>
@@ -216,9 +216,9 @@ function DadosBancarios({ matricula }: { matricula: string }) {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="items-center">
         <Titulo icone={LandmarkIcon}>Dados bancários</Titulo>
-        <CardAction><Badge variant="outline">Matrícula: {matricula}</Badge></CardAction>
+        <CardAction className="row-span-1"><Badge variant="outline">Matrícula: {matricula}</Badge></CardAction>
       </CardHeader>
       <CardContent>
         <FieldGroup>
