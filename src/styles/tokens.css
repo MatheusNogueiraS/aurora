@@ -68,7 +68,6 @@
   --unit-12: 0.75rem;
   --unit-14: 0.875rem;
   --unit-16: 1rem;
-  --unit-18: 1.125rem;
   --unit-20: 1.25rem;
   --unit-24: 1.5rem;
   --unit-32: 2rem;
@@ -309,12 +308,12 @@
 
 @theme static {
   --radius-xs: var(--unit-2);
-  --radius-sm: var(--unit-6);
-  --radius-lg: var(--unit-10);
-  --radius-2xl: var(--unit-16);
-  --radius-3xl: var(--unit-18);
-  --radius-4xl: var(--unit-20);
-  --radius-5xl: var(--unit-24);
+  --radius-sm: var(--unit-4);
+  --radius-lg: var(--unit-6);
+  --radius-2xl: var(--unit-8);
+  --radius-3xl: var(--unit-10);
+  --radius-4xl: var(--unit-12);
+  --radius-5xl: var(--unit-16);
   --font-sans: var(--font-family-poppins);
   --font-heading: var(--font-family-poppins);
   --font-mono: var(--font-family-lato);
