@@ -18,7 +18,7 @@ const moldura = (orientacao: Orientacao, separador: ReactNode) =>
   )
 
 const meta = {
-  title: "Componentes/Separator",
+  title: "Componentes/Layout/Separator",
   render: ({ orientation }) => <Separator orientation={orientation === "horizontal" ? undefined : orientation} />,
   parameters: pagina("Linha que separa grupos de conteúdo, em menus, listas e formulários. Não tem Size: a espessura é sempre 1 px, e o comprimento preenche o pai."),
   argTypes: {

@@ -83,7 +83,7 @@ const barra = ({ atalhos, submenu, marcaveis, destrutivo, desabilitado }: Omit<C
 const base = { atalhos: true, submenu: true, marcaveis: true, destrutivo: false, desabilitado: false }
 
 const meta = {
-  title: "Componentes/Menubar",
+  title: "Componentes/Navegação/Menubar",
   render: (args) => barra(args),
   parameters: pagina("Barra de menus fixa, como a de um programa de computador: cada nome abre um menu, e as setas passam de um para o outro. Os menus têm o visual do DropdownMenu e abrem alinhados ao começo do nome (`align=\"start\"` no `MenubarContent`). Na amostra, clique num nome para abrir; as opções embaixo rodam cada uma no próprio quadro, já abertas."),
   argTypes: {

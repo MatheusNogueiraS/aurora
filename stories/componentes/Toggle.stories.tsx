@@ -23,7 +23,7 @@ type Controles = {
 }
 
 const meta = {
-  title: "Componentes/Toggle",
+  title: "Componentes/Ações/Toggle",
   // O clique na amostra atualiza o controle Selected, e o controle atualiza a amostra.
   render: function Amostra({ variant, size, texto, soIcone, selecionado, estado }) {
     const [, atualizar] = useArgs<Controles>()

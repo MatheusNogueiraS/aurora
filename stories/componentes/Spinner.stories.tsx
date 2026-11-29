@@ -17,7 +17,7 @@ type Controles = { tamanho: (typeof tamanhos)[number] }
 const spinner = ({ tamanho }: Controles) => <Spinner className={classes[tamanho]} />
 
 const meta = {
-  title: "Componentes/Spinner",
+  title: "Componentes/Feedback/Spinner",
   render: spinner,
   parameters: pagina("Indica que algo está carregando. Não tem Type nem State."),
   argTypes: {

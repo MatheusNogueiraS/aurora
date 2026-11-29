@@ -67,7 +67,7 @@ const grafico = ({ tipo, grade, legenda, legendaEmCima, indicator, hideLabel, hi
 const base: Controles = { tipo: "Bar", grade: true, legenda: true, legendaEmCima: false, indicator: "dot", hideLabel: false, hideIndicator: false, tooltipAberto: true }
 
 const meta = {
-  title: "Componentes/Chart",
+  title: "Componentes/Exibição de dados/Chart",
   render: (args) => grafico(args),
   parameters: pagina("Gráficos feitos com o Recharts dentro do `ChartContainer`, que aplica as cores, a fonte e o tamanho. O `config` dá o nome e a cor de cada série; as cores são os tokens `--data-1` a `--data-5`. O que muda no visual daqui é o tooltip e a legenda; o resto é do Recharts."),
   argTypes: {

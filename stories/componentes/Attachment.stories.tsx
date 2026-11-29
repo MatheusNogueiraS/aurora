@@ -39,7 +39,7 @@ const anexo = ({ size, orientation, state, imagem, conteudo, descricao, remover,
 const base: Controles = { size: "default", orientation: "horizontal", state: "ready", imagem: false, conteudo: true, descricao: true, remover: true, gatilho: false }
 
 const meta = {
-  title: "Componentes/Attachment",
+  title: "Componentes/Formulários/Attachment",
   render: (args) => anexo(args),
   parameters: pagina("Arquivo anexado, como num e-mail ou num chat: mídia, nome, detalhes e a ação de remover. Mostra cada etapa do envio pelo `state`. `AttachmentGroup` põe vários numa fila que rola para o lado.", "/fotos/capa.png"),
   argTypes: {

@@ -42,7 +42,7 @@ const base: Controles = { tipo: "default", titulo: textos.default[0], descricao:
 const deTipo = (tipo: Tipo, extra: Partial<Controles> = {}): Controles => ({ ...base, tipo, titulo: textos[tipo][0], ...extra })
 
 const meta = {
-  title: "Componentes/Toast",
+  title: "Componentes/Feedback/Toast",
   render: (args) => <Button variant="outline" onClick={() => disparar(args)}>Mostrar toast</Button>,
   // O Toaster fica uma vez na raiz do app; aqui, em volta de cada história.
   decorators: [(Historia) => <Toaster><Historia /></Toaster>],

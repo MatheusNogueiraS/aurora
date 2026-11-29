@@ -18,7 +18,7 @@ const quadro = (ratio: number) => (
 type Controles = { proporcao: Proporcao }
 
 const meta = {
-  title: "Componentes/AspectRatio",
+  title: "Componentes/Layout/AspectRatio",
   render: ({ proporcao }) => quadro(proporcoes[proporcao]),
   decorators: [(Historia) => <div className="w-64"><Historia /></div>],
   parameters: pagina("**Só no código.** O Aspect Ratio não está no Figma: não tem aparência própria, só mantém a proporção entre largura e altura, como 16 / 9, para imagens e vídeos. A largura vem do pai; a altura sai da proporção. No Figma, trave a proporção do próprio frame ou da imagem.", "/fotos/capa.png"),

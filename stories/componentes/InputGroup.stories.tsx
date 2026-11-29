@@ -38,7 +38,7 @@ const grupo = ({ campo, align, conteudo, tamanhoBotao, disabled, invalido }: Omi
 const base = { campo: "Input" as const, align: "inline-start" as Posicao, conteudo: "Ícone" as Conteudo, tamanhoBotao: "xs" as TamanhoBotao }
 
 const meta = {
-  title: "Componentes/InputGroup",
+  title: "Componentes/Formulários/InputGroup",
   render: (args) => grupo({ ...args, disabled: args.estado === "Disabled", invalido: args.estado === "Invalid" }),
   parameters: pagina("Campo com peças coladas dentro dele, como um ícone de busca, um prefixo ou um botão. O fundo, a borda e o foco passam a ser do grupo inteiro. A largura preenche o pai."),
   argTypes: {

@@ -80,7 +80,7 @@ const aberto = (props: Partial<typeof base> = {}): Story => ({
 })
 
 const meta = {
-  title: "Componentes/NavigationMenu",
+  title: "Componentes/Navegação/NavigationMenu",
   // Abrir e fechar o item na amostra atualiza o controle Aberto.
   render: function Amostra({ aberto: open, align, estado, ...props }) {
     const [, atualizar] = useArgs<Controles>()

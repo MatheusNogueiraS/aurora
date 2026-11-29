@@ -38,7 +38,7 @@ const paginacao = ({ atual: pedida, total, size = "icon", reticencias, setas, te
 const base = { atual: 2, total: 3, reticencias: false, setas: true, textoSetas: true }
 
 const meta = {
-  title: "Componentes/Pagination",
+  title: "Componentes/Navegação/Pagination",
   render: ({ tipo, total, ...args }) => paginacao({ ...args, reticencias: tipo === "ellipsis", setas: true, total: tipo === "arrows" ? 0 : total }),
   parameters: pagina("Navega entre páginas de uma lista longa. Cada número é um link com o visual do `Button`: `ghost`, e `outline` na página atual. O Type não é uma propriedade do código: é a montagem, com `PaginationEllipsis` (ellipsis), só números e setas (simple) ou só `PaginationPrevious` e `PaginationNext` (arrows)."),
   argTypes: {

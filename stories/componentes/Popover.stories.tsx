@@ -32,7 +32,7 @@ const aberto = (props: Omit<Controles, "aberto">, nome = "Abrir", className?: st
 )
 
 const meta = {
-  title: "Componentes/Popover",
+  title: "Componentes/Menus e sobreposições/Popover",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto: open, ...props }) {
     const [, atualizar] = useArgs<Controles>()

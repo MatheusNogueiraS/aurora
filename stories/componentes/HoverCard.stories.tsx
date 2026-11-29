@@ -33,7 +33,7 @@ const perfil = (side: Lado, align: Alinhamento = "center") => (
 )
 
 const meta = {
-  title: "Componentes/HoverCard",
+  title: "Componentes/Menus e sobreposições/HoverCard",
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto, side, align }) {
     const [, atualizar] = useArgs<Controles>()

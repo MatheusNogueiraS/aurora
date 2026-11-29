@@ -55,7 +55,7 @@ function Codigo(props: Dados) {
 const base: Dados = { divisao: "3 + 3", padrao: "Só números", valor: "" }
 
 const meta = {
-  title: "Componentes/InputOTP",
+  title: "Componentes/Formulários/InputOTP",
   // O que se digita na amostra atualiza o controle Value.
   render: function Amostra(args) {
     const [, atualizar] = useArgs<Controles>()

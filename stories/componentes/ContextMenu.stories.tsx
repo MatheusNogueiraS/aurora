@@ -76,7 +76,7 @@ function Aberto({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Componentes/ContextMenu",
+  title: "Componentes/Menus e sobreposições/ContextMenu",
   render: (args) => <ContextMenu><ContextMenuTrigger className={area}>Clique com o botão direito</ContextMenuTrigger><ContextMenuContent>{itens(args)}</ContextMenuContent></ContextMenu>,
   parameters: pagina("Menu que abre no lugar do clique com o botão direito (ou de um toque longo) sobre uma área. Os itens têm o mesmo visual do DropdownMenu. Não tem controle Open: quem dá a posição é o clique. Por padrão, o menu abre à direita do ponteiro (`side=\"right\"`, `align=\"start\"` no `ContextMenuContent`) e vai para o outro lado se faltar espaço. O painel (`ContextMenuContent`) recebe quantas peças quiser, em qualquer ordem: cada controle liga uma peça, e para montar o menu você duplica as peças. Na amostra, clique com o botão direito na área; as opções embaixo rodam cada uma no próprio quadro, já abertas."),
   argTypes: Object.fromEntries(pecas.map(([chave, name, description]) => [chave, { name, control: "boolean", description, table: { category: "Peças" } }])),

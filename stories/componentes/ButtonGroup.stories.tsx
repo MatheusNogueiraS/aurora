@@ -33,7 +33,7 @@ const grupo = ({ orientation, variant, size, quantidade, separador, texto }: Con
 const base: Controles = { orientation: "horizontal", variant: "outline", size: "default", quantidade: 3, separador: false, texto: false }
 
 const meta = {
-  title: "Componentes/ButtonGroup",
+  title: "Componentes/Ações/ButtonGroup",
   render: grupo,
   parameters: pagina("Junta botões e campos relacionados numa peça só: os cantos de dentro ficam retos e as bordas do meio somem. O visual dos botões continua sendo do `Button`; o grupo só os encosta."),
   argTypes: {

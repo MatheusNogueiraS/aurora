@@ -25,7 +25,7 @@ const contextos = ["default", "Input Group", "Tooltip"] as const
 type Controles = { conteudo: (typeof conteudos)[number]; texto: string; icone: keyof typeof ICONES; contexto: (typeof contextos)[number] }
 
 const meta = {
-  title: "Componentes/Kbd",
+  title: "Componentes/Exibição de dados/Kbd",
   render: ({ conteudo, texto, icone, contexto }) => {
     const tecla = <Kbd>{conteudo === "Icon" ? ICONES[icone] : texto}</Kbd>
     if (contexto === "Input Group") return <InputGroup className="w-64"><InputGroupInput placeholder="Buscar" aria-label="Buscar" /><InputGroupAddon align="inline-end">{tecla}</InputGroupAddon></InputGroup>

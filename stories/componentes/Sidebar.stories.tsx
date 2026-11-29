@@ -118,7 +118,7 @@ const layout = (args: Omit<Controles, "aberto">, provedor: { open?: boolean; def
 const base = { side: "left" as Lado, variant: "sidebar" as Variante, collapsible: "offcanvas" as Recolhimento, size: "default" as Tamanho, outline: false, busca: false, extras: true, rail: true, carregando: false }
 
 const meta = {
-  title: "Componentes/Sidebar",
+  title: "Componentes/Navegação/Sidebar",
   // Abrir e fechar pela amostra (botão ou ⌘B) atualiza o controle Open.
   render: function Amostra({ aberto, ...args }) {
     const [, atualizar] = useArgs<Controles>()

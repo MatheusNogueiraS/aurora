@@ -6,7 +6,7 @@ import { Opcao, Opcoes, pagina, vitrine } from "./Opcoes"
 type Controles = { valor: number; rotulo: boolean; texto: string; porcentagem: boolean }
 
 const meta = {
-  title: "Componentes/Progress",
+  title: "Componentes/Feedback/Progress",
   render: ({ valor, rotulo, texto, porcentagem }) => (
     <Progress value={valor} aria-label={rotulo ? undefined : texto}>
       {rotulo && <ProgressLabel>{texto}</ProgressLabel>}

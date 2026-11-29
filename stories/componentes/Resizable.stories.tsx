@@ -20,7 +20,7 @@ const grupo = ({ orientacao, alca }: Omit<Controles, "estado">) => (
 )
 
 const meta = {
-  title: "Componentes/Resizable",
+  title: "Componentes/Layout/Resizable",
   render: (args) => grupo(args),
   parameters: pagina("Painéis lado a lado com uma divisória que se arrasta para mudar o tamanho de cada um. Pelo teclado, a divisória focada anda com as setas. O tamanho inicial de cada painel é `defaultSize`, em porcentagem quando é um texto sem unidade."),
   argTypes: {

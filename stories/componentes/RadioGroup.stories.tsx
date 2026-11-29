@@ -12,7 +12,7 @@ const formas = [["pix", "Pix"], ["boleto", "Boleto"]] as const
 type Controles = { estado: (typeof estados)[number] }
 
 const meta = {
-  title: "Componentes/Radio Group",
+  title: "Componentes/Formulários/Radio Group",
   render: ({ estado }) => (
     <RadioGroup defaultValue="pix" disabled={estado === "Disabled" || undefined} className="w-fit">
       {formas.map(([valor, nome]) => (

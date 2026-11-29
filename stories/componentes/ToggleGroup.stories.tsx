@@ -23,7 +23,7 @@ const grupo = ({ chave, ...props }: ComponentProps<typeof ToggleGroup> & { chave
 )
 
 const meta = {
-  title: "Componentes/Toggle Group",
+  title: "Componentes/Ações/Toggle Group",
   render: ({ variant, size, spacing, orientation, multiple, disabled }) =>
     grupo({ chave: String(multiple), variant: variant === "default" ? undefined : variant, size: size === "default" ? undefined : size, spacing: spacing === 2 ? undefined : spacing, orientation: orientation === "horizontal" ? undefined : orientation, multiple: multiple || undefined, disabled: disabled || undefined }),
   parameters: pagina("Grupo de Toggles do mesmo assunto, como negrito, itálico e sublinhado. O grupo define Type e Size de todos os itens; o Hover e o Focus de cada item estão na página do Toggle."),

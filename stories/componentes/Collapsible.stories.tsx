@@ -14,7 +14,7 @@ type Controles = { aberto: boolean; disabled: boolean }
 const linha = "flex items-center justify-between rounded-2xl border-sm px-(--padding-lg) py-(--padding-sm)"
 
 const meta = {
-  title: "Componentes/Collapsible",
+  title: "Componentes/Layout/Collapsible",
   // O exemplo do topo da página do shadcn: um pedido com o status sempre à vista e o resto escondido.
   // Abrir e fechar na amostra atualiza o controle Open.
   render: function Amostra({ aberto, disabled }) {

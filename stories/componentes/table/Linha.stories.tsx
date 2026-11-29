@@ -35,7 +35,7 @@ function Viva(props: Controles) {
 const base: Controles = { tipo: "Body", colunas: 4, selecao: true, acoes: false, estado: "Default", borda: true }
 
 const meta = {
-  title: "Componentes/Table/Linha",
+  title: "Componentes/Exibição de dados/Table/Linha",
   // Marcar a caixa na amostra atualiza o controle State.
   render: function Amostra(args) {
     const [, atualizar] = useArgs<Controles>()

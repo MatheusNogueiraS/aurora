@@ -50,7 +50,7 @@ Sem nada disso, siga direto.
 - Trocar eixos de variante: monte o set novo ao lado, migre cada instância (todas as páginas, slots, ocultas), apague o antigo e atualize o registro `figma.root.getSharedPluginData('aurora','sets')`.
 - Peça do DS dentro do componente: `createInstance()` do original, `isExposedInstance = true`.
 - Remover subcomponente: troque as instâncias por camadas ou pelo componente certo antes de apagar.
-- Componente novo, sem página: crie `↳ <Nome>` com a documentação à esquerda e o set à direita, como as outras páginas. A biblioteca de funções do arquivo monta cards e grades: `const L = await new Function('return ' + figma.root.getSharedPluginData('aurora', 'lib'))()(figma);`. Registre o set em `getSharedPluginData('aurora','sets')`.
+- Componente novo, sem página: crie `    ↳ <Nome>` embaixo da página-título do grupo dele (Ações, Formulários, Navegação, Menus e sobreposições, Feedback, Exibição de dados ou Layout), em ordem alfabética, com o cabeçalho `<Grupo>  ›  <Nome>`; no Storybook, o título é `Componentes/<Grupo>/<Nome>`. Documentação à esquerda e o set à direita, como as outras páginas. A biblioteca de funções do arquivo monta cards e grades: `const L = await new Function('return ' + figma.root.getSharedPluginData('aurora', 'lib'))()(figma);`. Registre o set em `getSharedPluginData('aurora','sets')`.
 
 ## 5. Documentar e verificar
 
