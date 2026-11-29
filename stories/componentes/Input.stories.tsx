@@ -9,7 +9,7 @@ import { Opcao, Opcoes, Simula, estadoDe, pagina, vitrine } from "./Opcoes"
 
 const campos = ["text", "file"] as const
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 
 type Controles = { campo: (typeof campos)[number]; placeholder: string; valor: string; estado: (typeof estados)[number] }
 
@@ -57,10 +57,10 @@ export const Estados: Story = {
   render: () => (
     <Opcoes>
       <Opcao nome="Empty"><Input placeholder="Seu nome" aria-label="Nome" /></Opcao>
-      <Opcao nome="Filled"><Input defaultValue="Ana Souza" aria-label="Nome" /></Opcao>
       <Opcao nome="Focus"><Simula estado="Focus"><Input placeholder="Seu nome" aria-label="Nome" /></Simula></Opcao>
-      <Opcao nome="Disabled"><Input placeholder="Seu nome" disabled aria-label="Nome" /></Opcao>
+      <Opcao nome="Filled"><Input defaultValue="Ana Souza" aria-label="Nome" /></Opcao>
       <Opcao nome="Invalid"><Input defaultValue="Ana" aria-invalid aria-label="Nome" /></Opcao>
+      <Opcao nome="Disabled"><Input placeholder="Seu nome" disabled aria-label="Nome" /></Opcao>
     </Opcoes>
   ),
 }

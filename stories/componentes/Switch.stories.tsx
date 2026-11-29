@@ -9,7 +9,7 @@ const tamanhos = ["sm", "default"] as const
 // Altura de cada tamanho em switch.tsx (h-4 e h-5).
 const alturas = { sm: 16, default: 20 } as const
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 
 type Controles = { size: (typeof tamanhos)[number]; checked: boolean; estado: (typeof estados)[number] }
 
@@ -53,8 +53,8 @@ export const Estados: Story = {
       <Opcao nome="Unchecked"><Switch aria-label="Opção" /></Opcao>
       <Opcao nome="Checked"><Switch defaultChecked aria-label="Opção" /></Opcao>
       <Opcao nome="Focus"><Simula estado="Focus"><Switch aria-label="Opção" /></Simula></Opcao>
-      <Opcao nome="Disabled"><Switch disabled aria-label="Opção" /></Opcao>
       <Opcao nome="Invalid"><Switch aria-invalid aria-label="Opção" /></Opcao>
+      <Opcao nome="Disabled"><Switch disabled aria-label="Opção" /></Opcao>
     </Opcoes>
   ),
 }
@@ -71,13 +71,13 @@ export const Composicoes: Story = {
           <Switch id="sw-descricao" />
         </Field>
       </Opcao>
-      <Opcao nome="Disabled no Field"><Field orientation="horizontal" data-disabled className="w-fit"><Switch id="sw-desabilitado" disabled /><FieldLabel htmlFor="sw-desabilitado">Modo avião</FieldLabel></Field></Opcao>
       <Opcao nome="Invalid no Field">
         <Field orientation="horizontal" data-invalid>
           <FieldContent><FieldLabel htmlFor="sw-invalido">Aceito os termos</FieldLabel><FieldDescription>É preciso aceitar para continuar.</FieldDescription></FieldContent>
           <Switch id="sw-invalido" aria-invalid />
         </Field>
       </Opcao>
+      <Opcao nome="Disabled no Field"><Field orientation="horizontal" data-disabled className="w-fit"><Switch id="sw-desabilitado" disabled /><FieldLabel htmlFor="sw-desabilitado">Modo avião</FieldLabel></Field></Opcao>
       <Opcao nome="Cartão de escolha">
         <FieldLabel htmlFor="sw-cartao">
           <Field orientation="horizontal">

@@ -11,7 +11,7 @@ const tamanhos = ["sm", "default", "lg"] as const
 const alturas = { sm: 32, default: 36, lg: 40 } as const
 const interacoes: Interacao[] = ["Default", "Hover", "Focus"]
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = [...interacoes, "Disabled", "Invalid"] as const
+const estados = [...interacoes, "Invalid", "Disabled"] as const
 
 type Controles = {
   variant: (typeof variantes)[number]
@@ -81,8 +81,8 @@ export const Estados: Story = {
     <Opcoes>
       {interacoes.map((e) => <Opcao key={e} nome={e}><Simula estado={e}><Toggle variant="outline"><BoldIcon data-icon="inline-start" /> Toggle</Toggle></Simula></Opcao>)}
       <Opcao nome="Selected"><Toggle variant="outline" defaultPressed><BoldIcon data-icon="inline-start" /> Toggle</Toggle></Opcao>
-      <Opcao nome="Disabled"><Toggle variant="outline" disabled><BoldIcon data-icon="inline-start" /> Toggle</Toggle></Opcao>
       <Opcao nome="Invalid"><Toggle variant="outline" aria-invalid><BoldIcon data-icon="inline-start" /> Toggle</Toggle></Opcao>
+      <Opcao nome="Disabled"><Toggle variant="outline" disabled><BoldIcon data-icon="inline-start" /> Toggle</Toggle></Opcao>
     </Opcoes>
   ),
 }

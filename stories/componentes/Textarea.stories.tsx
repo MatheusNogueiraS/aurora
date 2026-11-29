@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Opcao, Opcoes, Simula, estadoDe, pagina, vitrine } from "./Opcoes"
 
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 
 type Controles = { placeholder: string; valor: string; estado: (typeof estados)[number] }
 
@@ -43,10 +43,10 @@ export const Estados: Story = {
   render: () => (
     <Opcoes>
       <Opcao nome="Empty"><Textarea placeholder="Escreva sua mensagem" aria-label="Mensagem" /></Opcao>
-      <Opcao nome="Filled"><Textarea defaultValue={"Olá!\nO pagamento caiu hoje.\nObrigada."} aria-label="Mensagem" /></Opcao>
       <Opcao nome="Focus"><Simula estado="Focus"><Textarea placeholder="Escreva sua mensagem" aria-label="Mensagem" /></Simula></Opcao>
-      <Opcao nome="Disabled"><Textarea placeholder="Escreva sua mensagem" disabled aria-label="Mensagem" /></Opcao>
+      <Opcao nome="Filled"><Textarea defaultValue={"Olá!\nO pagamento caiu hoje.\nObrigada."} aria-label="Mensagem" /></Opcao>
       <Opcao nome="Invalid"><Textarea defaultValue="Oi" aria-invalid aria-label="Mensagem" /></Opcao>
+      <Opcao nome="Disabled"><Textarea placeholder="Escreva sua mensagem" disabled aria-label="Mensagem" /></Opcao>
     </Opcoes>
   ),
 }

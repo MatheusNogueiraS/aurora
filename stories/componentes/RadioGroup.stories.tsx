@@ -6,7 +6,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Opcao, Opcoes, Simula, estadoDe, pagina, vitrine } from "./Opcoes"
 
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 const formas = [["pix", "Pix"], ["boleto", "Boleto"]] as const
 
 type Controles = { estado: (typeof estados)[number] }
@@ -46,8 +46,8 @@ export const Estados: Story = {
       <Opcao nome="Unchecked"><RadioGroup className="w-fit"><RadioGroupItem value="a" aria-label="Opção" /></RadioGroup></Opcao>
       <Opcao nome="Checked"><RadioGroup defaultValue="a" className="w-fit"><RadioGroupItem value="a" aria-label="Opção" /></RadioGroup></Opcao>
       <Opcao nome="Focus"><Simula estado="Focus"><RadioGroup className="w-fit"><RadioGroupItem value="a" aria-label="Opção" /></RadioGroup></Simula></Opcao>
-      <Opcao nome="Disabled"><RadioGroup disabled className="w-fit"><RadioGroupItem value="a" aria-label="Opção" /></RadioGroup></Opcao>
       <Opcao nome="Invalid"><RadioGroup className="w-fit"><RadioGroupItem value="a" aria-invalid aria-label="Opção" /></RadioGroup></Opcao>
+      <Opcao nome="Disabled"><RadioGroup disabled className="w-fit"><RadioGroupItem value="a" aria-label="Opção" /></RadioGroup></Opcao>
     </Opcoes>
   ),
 }

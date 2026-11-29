@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Opcao, Opcoes, Simula, pagina, simulaEstado, vitrine } from "./Opcoes"
 
 // Um State só, como no Figma: Disabled e Invalid são estados, não controles à parte.
-const estados = ["Default", "Focus", "Disabled", "Invalid"] as const
+const estados = ["Default", "Focus", "Invalid", "Disabled"] as const
 
 type Controles = { checked: boolean; estado: (typeof estados)[number] }
 
@@ -45,8 +45,8 @@ export const Estados: Story = {
       <Opcao nome="Unchecked"><Checkbox aria-label="Opção" /></Opcao>
       <Opcao nome="Checked"><Checkbox defaultChecked aria-label="Opção" /></Opcao>
       <Opcao nome="Focus"><Simula estado="Focus"><Checkbox aria-label="Opção" /></Simula></Opcao>
-      <Opcao nome="Disabled"><Checkbox disabled aria-label="Opção" /></Opcao>
       <Opcao nome="Invalid"><Checkbox aria-invalid aria-label="Opção" /></Opcao>
+      <Opcao nome="Disabled"><Checkbox disabled aria-label="Opção" /></Opcao>
     </Opcoes>
   ),
 }
@@ -97,8 +97,8 @@ export const Composicoes: Story = {
           <FieldContent><FieldLabel htmlFor="cb-descricao">Aceito os termos</FieldLabel><FieldDescription>Ao marcar, você concorda com as regras de uso.</FieldDescription></FieldContent>
         </Field>
       </Opcao>
-      <Opcao nome="Disabled no Field"><Field orientation="horizontal" data-disabled className="w-fit"><Checkbox id="cb-desabilitado" disabled /><FieldLabel htmlFor="cb-desabilitado">Receber avisos</FieldLabel></Field></Opcao>
       <Opcao nome="Invalid no Field"><Field orientation="horizontal" data-invalid className="w-fit"><Checkbox id="cb-invalido" aria-invalid /><FieldLabel htmlFor="cb-invalido">Aceito os termos</FieldLabel></Field></Opcao>
+      <Opcao nome="Disabled no Field"><Field orientation="horizontal" data-disabled className="w-fit"><Checkbox id="cb-desabilitado" disabled /><FieldLabel htmlFor="cb-desabilitado">Receber avisos</FieldLabel></Field></Opcao>
       <Opcao nome="Grupo">
         <FieldSet>
           <FieldLegend variant="label">Mostrar no início</FieldLegend>
