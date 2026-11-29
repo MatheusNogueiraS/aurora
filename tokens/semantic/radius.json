@@ -6,32 +6,32 @@
       "$description": "Marcador de cor do gráfico e seta do tooltip"
     },
     "sm": {
-      "$value": "{unit.6}",
+      "$value": "{unit.4}",
       "$description": "Checkbox e indicador do menu de navegação"
     },
     "lg": {
-      "$value": "{unit.10}",
+      "$value": "{unit.6}",
       "$description": "Kbd e alças de redimensionar"
     },
     "2xl": {
-      "$value": "{unit.16}",
-      "$description": "Tooltip, ícones de item e de empty, botões pequenos de campo"
+      "$value": "{unit.8}",
+      "$description": "Campos (Input, Textarea, Select, Combobox, InputGroup, InputOTP), tooltip, ícones de item e de empty"
     },
     "3xl": {
-      "$value": "{unit.18}",
+      "$value": "{unit.10}",
       "$description": "Alert, accordion, toast, itens de menu e sidebar"
     },
     "4xl": {
-      "$value": "{unit.20}",
-      "$description": "Campos e painéis flutuantes"
+      "$value": "{unit.12}",
+      "$description": "Painéis flutuantes (menus, popover) e Toggle"
     },
     "5xl": {
-      "$value": "{unit.24}",
-      "$description": "Botão, card e dialog"
+      "$value": "{unit.16}",
+      "$description": "Card e dialog"
     },
     "full": {
       "$value": "{unit.999}",
-      "$description": "Forma circular ou de pílula"
+      "$description": "Forma circular ou de pílula: botão, badge, avatar"
     }
   }
 }

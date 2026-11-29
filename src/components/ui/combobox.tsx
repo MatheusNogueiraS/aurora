@@ -223,7 +223,7 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-9 items-center gap-(--gap-xs) rounded-4xl border-sm border-transparent bg-control/50 bg-clip-padding px-(--padding-lg) py-(--padding-xs) text-body-sm transition-[color,box-shadow,background-color] focus-within:border-focus focus-within:ring-xl focus-within:ring-focus-subtle has-aria-invalid:border-invalid has-aria-invalid:ring-xl has-aria-invalid:ring-danger-subtle has-data-[slot=combobox-chip]:px-(--padding-xs)",
+        "flex min-h-9 items-center gap-(--gap-xs) rounded-2xl border-sm border-transparent bg-control/50 bg-clip-padding px-(--padding-lg) py-(--padding-xs) text-body-sm transition-[color,box-shadow,background-color] focus-within:border-focus focus-within:ring-xl focus-within:ring-focus-subtle has-aria-invalid:border-invalid has-aria-invalid:ring-xl has-aria-invalid:ring-danger-subtle has-data-[slot=combobox-chip]:px-(--padding-xs)",
         className
       )}
       {...props}

@@ -87,7 +87,7 @@ function Csc() {
         </Secao>
         {/* Refinamento: os dados da renda adicional formam um bloco próprio, separado do grupo das perguntas e sem título. */}
         {renda === "sim" && (
-          <Card size="sm">
+          <Card size="sm" bordered>
             <CardContent><FieldGroup>{camposRenda}</FieldGroup></CardContent>
           </Card>
         )}
@@ -153,7 +153,7 @@ function Necessidades({ rotulo, atendida }: { rotulo: string; atendida?: boolean
     return (
       <FieldGroup>
         {ids.map((id, i) => (
-          <Card key={id} size="sm">
+          <Card key={id} size="sm" bordered>
             <CardHeader>
               <CardTitle>Necessidade {i + 1}</CardTitle>
               {ids.length > 1 && <CardAction>{remover(id, i)}</CardAction>}
@@ -227,7 +227,7 @@ function SimNao({ pergunta, inicial = "nao", legenda = "legend", aoMudar, childr
           <RadioGroup aria-labelledby={`${id}-pergunta`} value={valor} onValueChange={(v) => setValor(v as "sim" | "nao")} className="flex w-auto gap-(--gap-lg)">{opcoes}</RadioGroup>
         </div>
         {valor === "sim" && children && (
-          <Card size="sm">
+          <Card size="sm" bordered>
             <CardContent><FieldGroup>{children}</FieldGroup></CardContent>
           </Card>
         )}

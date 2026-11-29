@@ -68,7 +68,6 @@
   --unit-12: 0.75rem;
   --unit-14: 0.875rem;
   --unit-16: 1rem;
-  --unit-18: 1.125rem;
   --unit-20: 1.25rem;
   --unit-24: 1.5rem;
   --unit-32: 2rem;
@@ -309,12 +308,12 @@
 
 @theme static {
   --radius-xs: var(--unit-2);
-  --radius-sm: var(--unit-6);
-  --radius-lg: var(--unit-10);
-  --radius-2xl: var(--unit-16);
-  --radius-3xl: var(--unit-18);
-  --radius-4xl: var(--unit-20);
-  --radius-5xl: var(--unit-24);
+  --radius-sm: var(--unit-4);
+  --radius-lg: var(--unit-6);
+  --radius-2xl: var(--unit-8);
+  --radius-3xl: var(--unit-10);
+  --radius-4xl: var(--unit-12);
+  --radius-5xl: var(--unit-16);
   --font-sans: var(--font-family-poppins);
   --font-heading: var(--font-family-poppins);
   --font-mono: var(--font-family-lato);
@@ -333,11 +332,11 @@
   --opacity-90: 90%;
   --opacity-7-5: 7.5%;
   --shadow-*: initial;
-  --shadow-sm: 0 1px 3px 0 var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
-  --shadow-md: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
-  --shadow-lg: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -4px var(--shadow-color);
-  --shadow-xl: 0 20px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color);
-  --shadow-xl-up: 0 -20px 25px -5px var(--shadow-color), 0 -8px 10px -6px var(--shadow-color);
+  --shadow-sm: 0 1px 2px 0 var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
+  --shadow-md: 0 2px 8px -2px var(--shadow-color), 0 1px 4px -2px var(--shadow-color);
+  --shadow-lg: 0 4px 8px -2px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
+  --shadow-xl: 0 8px 16px -4px var(--shadow-color), 0 4px 8px -4px var(--shadow-color);
+  --shadow-xl-up: 0 -8px 16px -4px var(--shadow-color), 0 -4px 8px -4px var(--shadow-color);
 }
 
 @utility text-display-lg {

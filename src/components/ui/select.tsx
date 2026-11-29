@@ -40,7 +40,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-(--gap-xs) rounded-4xl border-sm border-transparent bg-control/50 px-(--padding-lg) py-(--padding-sm) text-body-sm whitespace-nowrap transition-[color,box-shadow,background-color] outline-none focus-visible:border-focus focus-visible:ring-xl focus-visible:ring-focus-subtle disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-invalid aria-invalid:ring-xl aria-invalid:ring-danger-subtle data-placeholder:text-muted data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-(--gap-xs) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-md)",
+        "flex w-fit items-center justify-between gap-(--gap-xs) rounded-2xl border-sm border-transparent bg-control/50 px-(--padding-lg) py-(--padding-sm) text-body-sm whitespace-nowrap transition-[color,box-shadow,background-color] outline-none focus-visible:border-focus focus-visible:ring-xl focus-visible:ring-focus-subtle disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-invalid aria-invalid:ring-xl aria-invalid:ring-danger-subtle data-placeholder:text-muted data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-(--gap-xs) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-md)",
         className
       )}
       {...props}
