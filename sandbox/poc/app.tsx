@@ -20,7 +20,6 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Separator } from "@/components/ui/separator"
@@ -241,34 +240,32 @@ function Carrinho() {
           </Tooltip>
         ))}
       </ButtonGroup>
-      <Card size="sm">
-        <CardHeader><CardTitle>Carrinho</CardTitle></CardHeader>
-        <CardContent>
-          {itens.length === 0 ? (
-            <p className="text-body-sm text-muted">Ainda não há nenhuma simulação salva.</p>
-          ) : (
-            a.matriculas.filter((m) => itens.some((p) => p.matricula === m)).map((m) => (
-              <ItemGroup key={m}>
-                <p className="text-label-sm">INSS · Matrícula {m}</p>
-                {itens.filter((p) => p.matricula === m).map((p) => (
-                  <Item key={p.id} size="xs" className="px-0">
-                    <ItemContent>
-                      <ItemTitle>{p.nome}</ItemTitle>
-                      <ItemDescription>{p.detalhe}</ItemDescription>
-                    </ItemContent>
-                  </Item>
-                ))}
-              </ItemGroup>
-            ))
-          )}
-        </CardContent>
+      <section aria-labelledby="carrinho-titulo" className="flex flex-col gap-(--gap-lg) p-(--padding-2xl) text-body-sm">
+        <h2 id="carrinho-titulo" className="text-heading-sm">Carrinho</h2>
+        {itens.length === 0 ? (
+          <p className="text-muted">Ainda não há nenhuma simulação salva.</p>
+        ) : (
+          a.matriculas.filter((m) => itens.some((p) => p.matricula === m)).map((m) => (
+            <ItemGroup key={m}>
+              <p className="text-label-sm">INSS · Matrícula {m}</p>
+              {itens.filter((p) => p.matricula === m).map((p) => (
+                <Item key={p.id} size="xs" className="px-0">
+                  <ItemContent>
+                    <ItemTitle>{p.nome}</ItemTitle>
+                    <ItemDescription>{p.detalhe}</ItemDescription>
+                  </ItemContent>
+                </Item>
+              ))}
+            </ItemGroup>
+          ))
+        )}
         {itens.length > 0 && (
-          <CardFooter className="justify-between">
+          <div className="flex justify-between">
             <span>Total liberado</span>
             <span className="text-body-sm-bold text-success">{brl(total)}</span>
-          </CardFooter>
+          </div>
         )}
-      </Card>
+      </section>
       <Continuar />
     </aside>
   )
