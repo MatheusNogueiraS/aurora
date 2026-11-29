@@ -65,7 +65,7 @@ export function App() {
     <AtendimentoProvider key={rodada} onReiniciar={() => setRodada((r) => r + 1)}>
       <SidebarProvider defaultOpen={false}>
         <MenuLateral />
-        <SidebarInset className="bg-muted">
+        <SidebarInset className="bg-subtle">
           <Topo />
           <Conteudo />
         </SidebarInset>
