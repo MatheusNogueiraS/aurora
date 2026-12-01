@@ -9,10 +9,12 @@ import {
   MegaphoneIcon,
   MessageCircleIcon,
   MessagesSquareIcon,
+  MoonIcon,
   PhoneIcon,
   PieChartIcon,
   SearchIcon,
   StoreIcon,
+  SunIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -40,6 +42,7 @@ import {
 } from "@/components/ui/sidebar"
 import { toast } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { useTheme } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { PainelCsc } from "./painel-csc"
 import { AtendimentoProvider, brl, etapas, useAtendimento, type EtapaId } from "./estado"
@@ -64,7 +67,7 @@ export function App() {
     <AtendimentoProvider key={rodada} onReiniciar={() => setRodada((r) => r + 1)}>
       <SidebarProvider defaultOpen={false}>
         <MenuLateral />
-        <SidebarInset className="bg-subtle">
+        <SidebarInset className="bg-subtle dark:bg-page">
           <Topo />
           <Conteudo />
         </SidebarInset>
@@ -202,8 +205,7 @@ function Topo() {
             })}
           </ol>
         </nav>
-        {/* Espaço da chave "Refinamento" da POC, que flutua neste canto. */}
-        <span aria-hidden className="w-40 shrink-0" />
+        <AlternarTema />
       </div>
       {identificado && (
         <div className="mt-(--gap-xs) flex justify-between text-body-xs text-muted">
@@ -307,5 +309,30 @@ function Mensagens() {
         </Empty>
       </SheetContent>
     </Sheet>
+  )
+}
+
+// Alterna entre claro e escuro. Mostra o sol no escuro e a lua no claro: o ícone é o tema para onde o clique leva.
+// No escuro, o fundo da POC usa bg-page (dark:bg-page), porque o bg-subtle tem a mesma cor do card nesse tema.
+function AlternarTema() {
+  const { theme, setTheme } = useTheme()
+  // No tema do sistema, acompanha a troca do sistema operacional para o ícone não ficar desatualizado.
+  const sistemaEscuro = React.useSyncExternalStore(
+    (avisar) => {
+      const m = window.matchMedia("(prefers-color-scheme: dark)")
+      m.addEventListener("change", avisar)
+      return () => m.removeEventListener("change", avisar)
+    },
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+  )
+  const escuro = theme === "dark" || (theme === "system" && sistemaEscuro)
+  const rotulo = escuro ? "Usar tema claro" : "Usar tema escuro"
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<Button type="button" variant="ghost" size="icon" aria-label={rotulo} onClick={() => setTheme(escuro ? "light" : "dark")} />}>
+        {escuro ? <SunIcon /> : <MoonIcon />}
+      </TooltipTrigger>
+      <TooltipContent>{rotulo}</TooltipContent>
+    </Tooltip>
   )
 }

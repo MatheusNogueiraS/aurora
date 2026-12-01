@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useEffect, useState } from "react"
 
-import { Card, CardContent } from "@/components/ui/card"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
 import { Opcao, Opcoes, pagina, vitrine } from "./Opcoes"
 
@@ -13,11 +12,7 @@ type Largura = keyof typeof larguras
 
 type Controles = { orientation: Orientacao; largura: Largura; loop: boolean; justo: boolean; setas: boolean }
 
-const slide = (n: number) => (
-  <Card size="sm" bordered className="shadow-none">
-    <CardContent className="flex aspect-square items-center justify-center text-display-md">{n}</CardContent>
-  </Card>
-)
+const slide = (n: number) => <div className="flex aspect-square items-center justify-center rounded-5xl bg-muted text-display-md">{n}</div>
 
 const carrossel = ({ orientation, largura, loop, justo, setas }: Controles, setApi?: (api: CarouselApi) => void) => (
   <Carousel

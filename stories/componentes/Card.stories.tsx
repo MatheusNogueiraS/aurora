@@ -14,10 +14,10 @@ const tamanhos = ["default", "sm"] as const
 type Tamanho = (typeof tamanhos)[number]
 const capa = banner("#fa6300", "#462a71", "Plano Pro")
 
-type Controles = { size: Tamanho; borda: boolean; imagem: boolean; titulo: string; descricao: boolean; acao: boolean; conteudo: boolean; slot: boolean; rodape: boolean; divisoria: boolean }
+type Controles = { size: Tamanho; imagem: boolean; titulo: string; descricao: boolean; acao: boolean; conteudo: boolean; slot: boolean; rodape: boolean; divisoria: boolean }
 
-const cartao = ({ size, borda, imagem, titulo, descricao, acao, conteudo, slot, rodape, divisoria }: Controles) => (
-  <Card size={size === "default" ? undefined : size} bordered={borda || undefined}>
+const cartao = ({ size, imagem, titulo, descricao, acao, conteudo, slot, rodape, divisoria }: Controles) => (
+  <Card size={size === "default" ? undefined : size}>
     {imagem && <img src={capa} alt="Capa do plano" className="aspect-video w-full object-cover" />}
     <CardHeader>
       <CardTitle>{titulo}</CardTitle>
@@ -29,7 +29,7 @@ const cartao = ({ size, borda, imagem, titulo, descricao, acao, conteudo, slot, 
   </Card>
 )
 
-const base: Controles = { size: "default", borda: false, imagem: false, titulo: "Plano Pro", descricao: true, acao: false, conteudo: true, slot: false, rodape: true, divisoria: false }
+const base: Controles = { size: "default", imagem: false, titulo: "Plano Pro", descricao: true, acao: false, conteudo: true, slot: false, rodape: true, divisoria: false }
 
 const meta = {
   title: "Componentes/Layout/Card",
@@ -37,7 +37,6 @@ const meta = {
   parameters: pagina("Superfície que agrupa um assunto: título, conteúdo e ações. A largura vem do pai. Cada parte que entra (`CardHeader`, `CardContent`, `CardFooter`) tem o mesmo recuo lateral.", "/fotos/capa.png"),
   argTypes: {
     size: { name: "Size", control: "inline-radio", options: tamanhos, description: "No código, `size`. `sm` diminui o recuo e o espaço entre as partes.", table: { category: "Aparência" } },
-    borda: { name: "Border", control: "boolean", description: "No código, `bordered`. Sem a propriedade, o Card não tem contorno, só a sombra. Use quando o card fica sobre outra superfície da mesma cor, como um card dentro de outro.", table: { category: "Aparência" } },
     imagem: { name: "Image", control: "boolean", description: "Uma `img` como primeiro filho ocupa o topo sem recuo e com os cantos arredondados.", table: { category: "Conteúdo" } },
     titulo: { name: "Title", control: "text", description: "`CardTitle`.", table: { category: "Conteúdo" } },
     descricao: { name: "Description", control: "boolean", description: "`CardDescription`, abaixo do título.", table: { category: "Conteúdo" } },
@@ -62,17 +61,6 @@ export const Tamanhos: Story = {
   name: "Size",
   parameters: vitrine("No código, `size`. Sem a propriedade, o Card é `default`."),
   render: () => <Opcoes larga>{tamanhos.map((s) => <Opcao key={s} nome={s}><div className="w-full">{cartao({ ...base, size: s })}</div></Opcao>)}</Opcoes>,
-}
-
-export const Bordas: Story = {
-  name: "Border",
-  parameters: vitrine("No código, `bordered`. Sem a propriedade, o Card tem só a sombra; com ela, ganha o contorno. Dentro de outro card, o contorno separa os dois."),
-  render: () => (
-    <Opcoes larga>
-      <Opcao nome="Border off"><div className="w-full">{cartao(base)}</div></Opcao>
-      <Opcao nome="Border"><div className="w-full">{cartao({ ...base, borda: true })}</div></Opcao>
-    </Opcoes>
-  ),
 }
 
 export const Conteudo: Story = {
