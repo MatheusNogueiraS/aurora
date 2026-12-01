@@ -1,15 +1,15 @@
 import * as React from "react"
-import { ArrowDownIcon, HouseIcon, LandmarkIcon, UserRoundIcon, type LucideIcon } from "lucide-react"
+import { LandmarkIcon } from "lucide-react"
 
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Field, FieldContent, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldTitle } from "@/components/ui/field"
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet, FieldTitle } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { toast } from "@/components/ui/toast"
-import { Campo, Informacao, Linha, Opcoes, Secao, Secoes, useAtendimento, validar } from "../estado"
-import { useRefino } from "../refino"
+import { Campo, Linha, Opcoes, Secao, Secoes, useAtendimento, validar } from "../estado"
 import { FinalizarAtendimento } from "./identificacao"
 
 const estadosCivis = ["Solteira(o)", "Casada(o)", "União estável", "Divorciada(o)", "Viúva(o)"]
@@ -18,10 +18,6 @@ const documentos = ["Carteira de identidade", "CNH", "Passaporte"]
 const orgaos = ["SSP", "Detran", "Polícia Federal"]
 const escolaridade = ["Fundamental incompleto", "Fundamental completo", "Segundo grau completo", "Superior completo"]
 const ufs = ["SP", "RJ", "MG", "RS", "PR", "BA"]
-
-function Titulo({ icone: Icone, children }: { icone: LucideIcon; children: React.ReactNode }) {
-  return <CardTitle className="flex items-center gap-(--gap-sm)"><Icone className="size-(--size-md)" />{children}</CardTitle>
-}
 
 export function Dados() {
   const { a, avancar } = useAtendimento()
@@ -36,7 +32,7 @@ export function Dados() {
       {a.matriculas.map((m) => <DadosBancarios key={m} matricula={m} />)}
       <Card size="sm">
         <CardHeader className="items-center">
-          <Titulo icone={LandmarkIcon}>Bancos conveniados</Titulo>
+          <CardTitle>Bancos conveniados</CardTitle>
           <CardAction className="row-span-1">
             <Button type="button" variant="outline" size="sm" onClick={() => toast.add({ title: "Bancos conveniados", description: "O cadastro de convênio não faz parte desta POC." })}>Adicionar</Button>
           </CardAction>
@@ -51,7 +47,6 @@ function DadosPessoais() {
   const { a } = useAtendimento()
   const [civil, setCivil] = React.useState(estadosCivis[0])
   const temConjuge = comConjuge.includes(civil)
-  const r = useRefino()
   const mae = <Campo label="Nome da mãe" required defaultValue="Antonieta Pereira" />
   const pai = <Campo label="Nome do pai" defaultValue="Márcio da Silva" />
   const tipoDoc = <Opcoes label="Tipo de documento*" opcoes={documentos} defaultValue={documentos[0]} />
@@ -60,7 +55,7 @@ function DadosPessoais() {
   const orgao = <Opcoes label="Órgão emissor*" opcoes={orgaos} defaultValue="SSP" />
   const uf = <Opcoes label="UF*" opcoes={ufs} defaultValue="SP" />
   const sexo = <Opcoes label="Sexo*" opcoes={["Feminino", "Masculino"]} defaultValue="Feminino" />
-  const nacionalidade = <Opcoes label="Nacionalidade*" opcoes={["Brasileira", "Estrangeira"]} defaultValue="Brasileira" className={r ? undefined : "md:col-span-2"} />
+  const nacionalidade = <Opcoes label="Nacionalidade*" opcoes={["Brasileira", "Estrangeira"]} defaultValue="Brasileira" />
   const estadoNasc = <Opcoes label="Estado de nascimento*" opcoes={ufs} defaultValue="SP" />
   const cidadeNasc = <Opcoes label="Cidade de nascimento*" opcoes={["São Paulo", "Campinas", "Santos"]} defaultValue="São Paulo" />
   const estadoCivil = <Opcoes label="Estado civil*" opcoes={estadosCivis} defaultValue={civil} onValueChange={setCivil} />
@@ -68,7 +63,7 @@ function DadosPessoais() {
   const conjuge = <Campo label="Nome do cônjuge" required={temConjuge} disabled={!temConjuge} placeholder={temConjuge ? "" : "Não se aplica"} />
   const celular = <Campo label="Celular" required defaultValue="(11) 99999-9999" type="tel" />
   const telefone = <Campo label="Telefone" defaultValue="(11) 34569-9999" type="tel" />
-  const email = <Campo label="E-mail" type="email" className={r ? undefined : "md:col-span-2"} />
+  const email = <Campo label="E-mail" type="email" />
   const instrucao = <Opcoes label="Grau de instrução*" opcoes={escolaridade} defaultValue={escolaridade[2]} />
   const libras = (
     <FieldSet>
@@ -81,52 +76,34 @@ function DadosPessoais() {
   )
   return (
     <Card>
-      <CardHeader><Titulo icone={UserRoundIcon}>Dados pessoais</Titulo></CardHeader>
+      <CardHeader><CardTitle>Dados pessoais</CardTitle></CardHeader>
       <CardContent>
-        {r ? (
-          // Refinamento: os mesmos campos, na mesma ordem, em grupos com título (Miller, Proximidade), montados como no exemplo Composições do Field.
-          <Secoes>
-            <Secao titulo="Identificação">
-              <Linha className="md:grid-cols-2">
-                <Informacao rotulo="CPF cliente" valor={a.cliente.cpf} />
-                <Informacao rotulo="Nome completo" valor={a.cliente.nome} />
-              </Linha>
-              <Linha className="md:grid-cols-2">{mae}{pai}</Linha>
-            </Secao>
-            <Secao titulo="Documento">
-              <Linha className="md:grid-cols-3">{tipoDoc}{documento}{emissao}</Linha>
-              <Linha className="md:grid-cols-2">{orgao}{uf}</Linha>
-            </Secao>
-            <Secao titulo="Nascimento e estado civil">
-              <Linha className="md:grid-cols-2">{sexo}{nacionalidade}</Linha>
-              <Linha className="md:grid-cols-2">{estadoNasc}{cidadeNasc}</Linha>
-              <Linha className="md:grid-cols-2">{estadoCivil}{conjuge}</Linha>
-            </Secao>
-            <Secao titulo="Contato">
-              <Linha className="md:grid-cols-3">{celular}{telefone}{email}</Linha>
-            </Secao>
-            <Secao titulo="Escolaridade e acessibilidade">
-              <Linha className="md:grid-cols-2">{instrucao}{libras}</Linha>
-            </Secao>
-          </Secoes>
-        ) : (
-          <FieldGroup className="grid gap-(--gap-2xl) md:grid-cols-2">
-            <Campo label="CPF cliente" value={a.cliente.cpf} disabled />
-            <Campo label="Nome completo" value={a.cliente.nome} disabled />
-            {mae}{pai}{tipoDoc}{documento}{emissao}{orgao}{uf}{sexo}{nacionalidade}{estadoNasc}{cidadeNasc}{estadoCivil}{conjuge}{celular}{telefone}{email}{instrucao}{libras}
-          </FieldGroup>
-        )}
+        {/* Todos os campos juntos, na ordem do cadastro, sem subtítulos. CPF e nome vêm da Identificação: ficam como
+            campos desabilitados, com o nome do campo no aspecto normal. */}
+        <FieldGroup>
+          <Linha className="md:grid-cols-2">
+            <Campo label="CPF cliente" defaultValue={a.cliente.cpf} disabled />
+            <Campo label="Nome completo" defaultValue={a.cliente.nome} disabled />
+          </Linha>
+          <Linha className="md:grid-cols-2">{mae}{pai}</Linha>
+          <Linha className="md:grid-cols-3">{tipoDoc}{documento}{emissao}</Linha>
+          <Linha className="md:grid-cols-2">{orgao}{uf}</Linha>
+          <Linha className="md:grid-cols-2">{sexo}{nacionalidade}</Linha>
+          <Linha className="md:grid-cols-2">{estadoNasc}{cidadeNasc}</Linha>
+          <Linha className="md:grid-cols-2">{estadoCivil}{conjuge}</Linha>
+          <Linha className="md:grid-cols-3">{celular}{telefone}{email}</Linha>
+          <Linha className="md:grid-cols-2">{instrucao}{libras}</Linha>
+        </FieldGroup>
       </CardContent>
     </Card>
   )
 }
 
 function Endereco() {
-  const r = useRefino()
   const [semNumero, setSemNumero] = React.useState(false)
   return (
     <Card>
-      <CardHeader><Titulo icone={HouseIcon}>Dados de endereço residencial</Titulo></CardHeader>
+      <CardHeader><CardTitle>Dados de endereço residencial</CardTitle></CardHeader>
       <CardContent>
         <FieldGroup className="grid gap-(--gap-2xl) md:grid-cols-6">
           <Campo label="CEP" required defaultValue="12345-000" inputMode="numeric" className="md:col-span-3" />
@@ -135,8 +112,8 @@ function Endereco() {
           </Button>
           <Campo label="Endereço" required defaultValue="Avenida Central da cidade" className="md:col-span-6" />
           <Campo label="Número" required={!semNumero} disabled={semNumero} defaultValue="123" inputMode="numeric" className="md:col-span-2" />
-          {/* Refinamento: a caixa S/N centralizada na altura do campo Número. */}
-          <Field orientation="horizontal" className={r ? "h-9 self-end md:col-span-1" : "self-end md:col-span-1"}>
+          {/* A caixa S/N centralizada na altura do campo Número. */}
+          <Field orientation="horizontal" className="h-9 self-end md:col-span-1">
             <Checkbox id="sem-numero" checked={semNumero} onCheckedChange={setSemNumero} />
             <FieldLabel htmlFor="sem-numero">S/N</FieldLabel>
           </Field>
@@ -152,11 +129,10 @@ function Endereco() {
 function DadosBancarios({ matricula }: { matricula: string }) {
   const [cnc, setCnc] = React.useState("bmg")
   const opcoes = [
-    { id: "bmg", banco: "318 - Banco Bmg S.A." },
-    { id: "atual", banco: "1 - Banco do Brasil S.A." },
-    { id: "outro", banco: "Outro banco" },
+    { id: "bmg", banco: "Banco Bmg", sigla: "Bmg", detalhe: "Nova conta" },
+    { id: "atual", banco: "Banco do Brasil", sigla: "BB", detalhe: "Conta atual" },
+    { id: "outro", banco: "Outro banco", detalhe: "Informar a conta" },
   ]
-  const r = useRefino()
   const agenciaConta = (
     <>
       <Campo label="Agência" required defaultValue="2056" inputMode="numeric" className="md:col-span-2" />
@@ -167,7 +143,7 @@ function DadosBancarios({ matricula }: { matricula: string }) {
   const cncCampos = (
     <>
       <RadioGroup value={cnc} onValueChange={(v) => setCnc(v as string)} className="md:grid-cols-3">
-        {opcoes.map((o) => <Escolha key={o.id} valor={o.id} titulo={o.banco} nome={`cnc-${matricula}`} />)}
+        {opcoes.map((o) => <Escolha key={o.id} valor={o.id} titulo={o.banco} detalhe={o.detalhe} sigla={o.sigla} nome={`cnc-${matricula}`} />)}
       </RadioGroup>
       {cnc === "outro" && (
         <FieldGroup className="grid gap-(--gap-lg) md:grid-cols-4">
@@ -179,95 +155,59 @@ function DadosBancarios({ matricula }: { matricula: string }) {
     </>
   )
 
-  // Refinamento: o que o consultor só confere vira texto, não campo apagado; a opção única do Consignado vira informação (H8, Hick).
-  if (r)
-    return (
-      <Card>
-        <CardHeader className="items-center">
-          <Titulo icone={LandmarkIcon}>Dados bancários</Titulo>
-          <CardAction className="row-span-1"><Badge variant="outline">Matrícula: {matricula}</Badge></CardAction>
-        </CardHeader>
-        <CardContent>
-          <Secoes>
-            <Secao titulo="Conta atual do benefício">
-              <Linha className="md:grid-cols-2">
-                <Informacao rotulo="Banco" valor="1 - Banco do Brasil S.A." />
-                <Informacao rotulo="Modo de recebimento" valor="Conta corrente" />
-              </Linha>
-              <Linha className="md:grid-cols-6">{agenciaConta}</Linha>
-            </Secao>
-            <Secao titulo="Nova conta a receber o benefício">
-              <Linha className="md:grid-cols-2">
-                <Informacao rotulo="Banco" valor="318 - Banco Bmg" />
-                <Informacao rotulo="Tipo de conta" valor="Conta corrente" />
-              </Linha>
-            </Secao>
-            <Secao titulo="Para onde vai o crédito">
-              <Informacao rotulo="Consignado" valor="1 - Banco do Brasil S.A. (conta atual)" />
-              <FieldSet>
-                <FieldLegend variant="label">Produtos CNC</FieldLegend>
-                {cncCampos}
-              </FieldSet>
-            </Secao>
-          </Secoes>
-        </CardContent>
-      </Card>
-    )
-
+  // O que o consultor só confere fica como campo desabilitado, com a mesma estética dos outros campos.
   return (
     <Card>
       <CardHeader className="items-center">
-        <Titulo icone={LandmarkIcon}>Dados bancários</Titulo>
+        <CardTitle>Dados bancários</CardTitle>
         <CardAction className="row-span-1"><Badge variant="outline">Matrícula: {matricula}</Badge></CardAction>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
-          <FieldSet>
-            <FieldLegend variant="label">Conta atual do benefício</FieldLegend>
-            <FieldGroup className="grid gap-(--gap-lg) md:grid-cols-6">
-              <Opcoes label="Banco" opcoes={["1 - Banco do Brasil S.A."]} defaultValue="1 - Banco do Brasil S.A." disabled className="md:col-span-3" />
-              <Opcoes label="Modo de recebimento" opcoes={["Conta corrente"]} defaultValue="Conta corrente" disabled className="md:col-span-3" />
-              {agenciaConta}
-            </FieldGroup>
-          </FieldSet>
-          <FieldSet>
-            <FieldLegend variant="label" className="flex items-center gap-(--gap-xs)"><ArrowDownIcon aria-hidden className="size-(--size-md) text-brand" />Nova conta a receber o benefício</FieldLegend>
-            <FieldGroup className="grid gap-(--gap-lg) md:grid-cols-2">
+        <Secoes>
+          <Secao titulo="Conta atual do benefício">
+            <Linha className="md:grid-cols-2">
+              <Opcoes label="Banco" opcoes={["1 - Banco do Brasil S.A."]} defaultValue="1 - Banco do Brasil S.A." disabled />
+              <Opcoes label="Modo de recebimento" opcoes={["Conta corrente"]} defaultValue="Conta corrente" disabled />
+            </Linha>
+            <Linha className="md:grid-cols-6">{agenciaConta}</Linha>
+          </Secao>
+          <Secao titulo="Nova conta a receber o benefício">
+            <Linha className="md:grid-cols-2">
               <Opcoes label="Banco" opcoes={["318 - Banco Bmg"]} defaultValue="318 - Banco Bmg" disabled />
               <Opcoes label="Tipo de conta" opcoes={["Conta corrente"]} defaultValue="Conta corrente" disabled />
-            </FieldGroup>
-          </FieldSet>
-
-          <FieldSeparator />
-
-          <FieldSet>
-            <FieldLegend variant="label">Conta para receber crédito Consignado</FieldLegend>
-            <RadioGroup defaultValue="atual" className="md:grid-cols-3">
-              <Escolha valor="atual" titulo="1 - Banco do Brasil S.A." nome={`consig-${matricula}`} />
-            </RadioGroup>
-          </FieldSet>
-
-          <FieldSet>
-            <FieldLegend variant="label">Conta para receber crédito de produtos CNC</FieldLegend>
-            {cncCampos}
-          </FieldSet>
-        </FieldGroup>
+            </Linha>
+          </Secao>
+          <Secao titulo="Para onde vai o crédito">
+            {/* O Consignado usa o mesmo card de escolha do CNC, na mesma grade de três: tem uma opção só, já marcada. */}
+            <FieldSet>
+              <FieldLegend variant="label">Consignado</FieldLegend>
+              <RadioGroup defaultValue="atual" className="md:grid-cols-3">
+                <Escolha valor="atual" titulo="Banco do Brasil" detalhe="Conta atual" sigla="BB" nome={`consig-${matricula}`} />
+              </RadioGroup>
+            </FieldSet>
+            <FieldSet>
+              <FieldLegend variant="label">Produtos CNC</FieldLegend>
+              {cncCampos}
+            </FieldSet>
+          </Secao>
+        </Secoes>
       </CardContent>
     </Card>
   )
 }
 
 // Opção em cartão: o padrão do Field com o rótulo envolvendo o campo.
-function Escolha({ valor, titulo, nome }: { valor: string; titulo: string; nome: string }) {
+function Escolha({ valor, titulo, detalhe, sigla, nome }: { valor: string; titulo: string; detalhe: string; sigla?: string; nome: string }) {
   const id = `${nome}-${valor}`
-  const r = useRefino()
-  // Refinamento: a ordem da story "Choice card" do Field, com o RadioGroupItem depois do conteúdo.
+  // A ordem da story "Choice card" do Field, com o RadioGroupItem depois do conteúdo. O Avatar do banco vem antes do
+  // nome; sem sigla (outro banco), um ícone de banco.
+  // shortcut: o Avatar mostra as iniciais; trocar por AvatarImage quando houver os arquivos dos logos dos bancos.
   return (
     <FieldLabel htmlFor={id}>
       <Field orientation="horizontal">
-        {!r && <RadioGroupItem value={valor} id={id} />}
-        <FieldContent><FieldTitle>{titulo}</FieldTitle></FieldContent>
-        {r && <RadioGroupItem value={valor} id={id} />}
+        <Avatar size="sm" aria-hidden><AvatarFallback>{sigla ?? <LandmarkIcon className="size-(--size-sm)" />}</AvatarFallback></Avatar>
+        <FieldContent><FieldTitle>{titulo}</FieldTitle><FieldDescription>{detalhe}</FieldDescription></FieldContent>
+        <RadioGroupItem value={valor} id={id} />
       </Field>
     </FieldLabel>
   )

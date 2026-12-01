@@ -11,7 +11,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { toast } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Anexo, Campo, copiar, useAtendimento } from "../estado"
-import { useRefino } from "../refino"
 
 const LINK = "https://www.bancobmg.com.br/formalizacao/r7DFs38H"
 
@@ -42,16 +41,13 @@ function Acao({ icone: Icone, rotulo }: { icone: LucideIcon; rotulo: string }) {
 function Propostas() {
   const { a, produtos } = useAtendimento()
   const itens = produtos.filter((p) => a.carrinho[p.id])
-  const r = useRefino()
   return (
     <Card>
-      {/* Refinamento: a tela confirma o que aconteceu antes de mostrar a tabela (H1). */}
-      {r && (
-        <CardHeader>
-          <CardTitle>Propostas geradas</CardTitle>
-          <CardDescription>Envie o link de formalização para o cliente assinar.</CardDescription>
-        </CardHeader>
-      )}
+      {/* A tela confirma o que aconteceu antes de mostrar a tabela (H1). */}
+      <CardHeader>
+        <CardTitle>Propostas geradas</CardTitle>
+        <CardDescription>Envie o link de formalização para o cliente assinar.</CardDescription>
+      </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>

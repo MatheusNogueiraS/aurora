@@ -4,16 +4,14 @@ import { cn } from "@/lib/utils"
 function Card({
   className,
   size = "default",
-  bordered = false,
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm"; bordered?: boolean }) {
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
   return (
     <div
       data-slot="card"
       data-size={size}
-      data-bordered={bordered || undefined}
       className={cn(
-        "group/card flex flex-col gap-(--gap-3xl) overflow-hidden rounded-5xl bg-surface py-(--padding-3xl) text-body-sm text-default shadow-md data-bordered:ring-sm data-bordered:ring-subtle has-[>img:first-child]:pt-0 data-[size=sm]:gap-(--gap-2xl) data-[size=sm]:py-(--padding-2xl) *:[img:first-child]:rounded-t-5xl *:[img:last-child]:rounded-b-5xl",
+        "group/card flex flex-col gap-(--gap-3xl) overflow-hidden rounded-5xl bg-surface py-(--padding-3xl) text-body-sm text-default shadow-md has-[>img:first-child]:pt-0 data-[size=sm]:gap-(--gap-2xl) data-[size=sm]:py-(--padding-2xl) *:[img:first-child]:rounded-t-5xl *:[img:last-child]:rounded-b-5xl",
         className
       )}
       {...props}

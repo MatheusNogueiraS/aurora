@@ -3,15 +3,14 @@ import { CircleCheckIcon, PencilIcon, Trash2Icon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle } from "@/components/ui/item"
+import { Item, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemSeparator, ItemTitle } from "@/components/ui/item"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { toast } from "@/components/ui/toast"
 import { brl, parcela, semItem, useAtendimento, type Produto } from "../estado"
-import { useRefino } from "../refino"
 import { FinalizarAtendimento } from "./identificacao"
 
 const prazos = [12, 15, 24, 36, 48, 60, 72, 84]
@@ -31,7 +30,7 @@ export function Simulacao() {
             <CardTitle>INSS</CardTitle>
             <CardDescription>Matrícula {m}</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-(--gap-2xl) md:grid-cols-2">
+          <CardContent className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-(--gap-2xl)">
             {produtos.filter((p) => p.matricula === m).map((p) => <CardProduto key={p.id} produto={p} />)}
           </CardContent>
         </Card>
@@ -79,18 +78,24 @@ function CardProduto({ produto: p }: { produto: Produto }) {
     set((s) => ({ ...s, carrinho: semItem(s.carrinho, p.id) }))
     toast.add({ title: "Produto removido do carrinho", description: p.nome })
   }
-  const r = useRefino()
   const seguro = p.seguro && <Badge variant="secondary">Com seguro</Badge>
   return (
-    <Card size="sm" bordered className={no ? "ring-success" : undefined}>
-      <CardHeader>
-        <CardTitle className={no ? "flex items-center gap-(--gap-xs) text-success" : undefined}>
-          {p.nome} {no && <><CircleCheckIcon className="size-(--size-md)" /><span className="sr-only">(no carrinho)</span></>}
-        </CardTitle>
-        <CardDescription>{p.detalhe}</CardDescription>
-        {r && seguro && <CardAction>{seguro}</CardAction>}
-      </CardHeader>
-      <CardContent className="flex flex-col gap-(--gap-sm)">
+    // Dentro do card da matrícula, o produto é um Item outline do DS, e não outro Card: tem contorno sem empilhar cards.
+    // O topo (nome e valores) e o rodapé ficam em duas linhas, e content-between prende as ações embaixo.
+    <Item variant="outline" className={no ? "h-full content-between border-success" : "h-full content-between"}>
+      <div className="flex basis-full flex-col gap-(--gap-lg)">
+        {/* Nome e detalhe são uma unidade: ficam na mesma coluna, e o selo, à direita e no alto (alinhado ao botão de
+            baixo), empurra os dois. Sem espaço, eles quebram linha em vez de serem cortados. */}
+        <ItemHeader className="items-start">
+          <ItemContent>
+            <ItemTitle className={no ? "text-success" : undefined}>
+              {p.nome} {no && <><CircleCheckIcon className="size-(--size-md) shrink-0" /><span className="sr-only">(no carrinho)</span></>}
+            </ItemTitle>
+            <ItemDescription className="line-clamp-none">{p.detalhe}</ItemDescription>
+          </ItemContent>
+          {seguro}
+        </ItemHeader>
+        <div className="flex flex-col gap-(--gap-sm)">
         <div>
           <p className="text-body-xs text-muted">{p.saque ? "Disponível" : "Valor liberado"}</p>
           <p className="text-heading-sm">{brl(valor)}</p>
@@ -98,7 +103,7 @@ function CardProduto({ produto: p }: { produto: Produto }) {
         {prazo && (
           <div>
             <p className="text-body-xs text-muted">Prazo</p>
-            <p className="text-heading-sm">{prazo}x {r && "de "}{brl(parcela(valor, prazo))}</p>
+            <p className="text-heading-sm">{prazo}x de {brl(parcela(valor, prazo))}</p>
           </div>
         )}
         {p.saque && (
@@ -107,10 +112,10 @@ function CardProduto({ produto: p }: { produto: Produto }) {
             <p className="text-heading-sm">{brl(p.saque)}</p>
           </div>
         )}
-      </CardContent>
-      {/* Refinamento: o rodapé vai para o fim do card e a ação fica sempre no mesmo canto (Consistência, Fitts). */}
-      <CardFooter className={r ? "mt-auto justify-end gap-(--gap-xs)" : "gap-(--gap-xs)"}>
-        {!r && seguro}
+        </div>
+      </div>
+      {/* As ações ficam no fim do produto, sempre no mesmo canto (Consistência, Fitts). */}
+      <ItemFooter className="justify-end">
         {no ? (
           <div className="ml-auto flex gap-(--gap-2xs)">
             <Button type="button" variant="ghost" size="icon" aria-label={`Editar ${p.nome}`} onClick={abrir}><PencilIcon /></Button>
@@ -119,9 +124,9 @@ function CardProduto({ produto: p }: { produto: Produto }) {
         ) : (
           <Button type="button" onClick={abrir}>Adicionar</Button>
         )}
-      </CardFooter>
+      </ItemFooter>
       <Editar key={aberturas} produto={p} valor={valor} prazo={prazo} aberto={editando} onAberto={setEditando} onSalvar={salvar} novo={!no} />
-    </Card>
+    </Item>
   )
 }
 

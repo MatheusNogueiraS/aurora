@@ -10,11 +10,9 @@ import {
   AttachmentTrigger,
 } from "@/components/ui/attachment"
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet } from "@/components/ui/field"
-import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
-import { useRefino } from "./refino"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { toast } from "@/components/ui/toast"
 
@@ -149,8 +147,7 @@ type CampoProps = React.ComponentProps<typeof Input> & { label: string; classNam
 
 export function Campo({ label, className, id, prefixo, ...props }: CampoProps) {
   const auto = React.useId()
-  const r = useRefino()
-  // Refinamento: o campo diz o que falta no estado de erro do Field, em vez de um aviso geral de obrigatórios.
+  // O campo diz o que falta no estado de erro do Field, em vez de um aviso geral de obrigatórios.
   const [erro, setErro] = React.useState("")
   const marcar = (e: React.FormEvent<HTMLInputElement>) => setErro(e.currentTarget.validity.valueMissing ? "Campo obrigatório." : "Confira o valor digitado.")
   const limpar = (e: React.FormEvent<HTMLInputElement>) => {
@@ -158,7 +155,7 @@ export function Campo({ label, className, id, prefixo, ...props }: CampoProps) {
     setErro("")
   }
   // Campo desligado (cônjuge sem estado civil com cônjuge, número com S/N) não mostra o erro antigo.
-  const mostrar = r && erro && !props.disabled
+  const mostrar = erro && !props.disabled
   const campo = React.useRef<HTMLInputElement>(null)
   React.useEffect(() => {
     if (props.disabled) campo.current?.removeAttribute("aria-invalid")
@@ -179,12 +176,10 @@ export function Campo({ label, className, id, prefixo, ...props }: CampoProps) {
   )
 }
 
-// Valor em reais: no refinamento o "R$" vira prefixo fixo, como na janela de edição da simulação.
-export const reais = (refinado: boolean, valor = "") =>
-  refinado ? { prefixo: "R$", inputMode: "decimal" as const, ...(valor ? { defaultValue: valor } : { placeholder: "0,00" }) }
-    : { inputMode: "decimal" as const, ...(valor ? { defaultValue: `R$ ${valor}` } : { placeholder: "R$ 0,00" }) }
+// Valor em reais: o "R$" é prefixo fixo, como na janela de edição da simulação.
+export const reais = (valor = "") => ({ prefixo: "R$", inputMode: "decimal" as const, ...(valor ? { defaultValue: valor } : { placeholder: "0,00" }) })
 
-/* ---------- peças do refinamento: montagens documentadas do DS ---------- */
+/* ---------- montagens documentadas do DS ---------- */
 
 // Grupos de um formulário como no exemplo Composições do Field: FieldGroup com FieldSets e um FieldSeparator entre eles.
 export function Secoes({ children }: { children: React.ReactNode }) {
@@ -217,27 +212,13 @@ export function Linha({ className, children }: { className?: string; children: R
   return <div className={cn("grid gap-(--gap-lg)", className)}>{children}</div>
 }
 
-// Dado que só se lê: um Item muted, com o valor no título e o nome na descrição.
-export function Informacao({ rotulo, valor }: { rotulo: string; valor: React.ReactNode }) {
-  return (
-    <Item variant="muted" size="sm">
-      <ItemContent>
-        <ItemTitle>{valor}</ItemTitle>
-        <ItemDescription>{rotulo}</ItemDescription>
-      </ItemContent>
-    </Item>
-  )
-}
-
-// Asterisco de obrigatório: no refinamento, o da story do Input (vermelho, separado por um espaço).
+// Asterisco de obrigatório: o da story do Input (vermelho, separado por um espaço).
 export function Rotulo({ texto, obrigatorio }: { texto: string; obrigatorio?: boolean }) {
-  const r = useRefino()
   if (!obrigatorio) return texto
-  return r ? <>{texto} <span className="text-danger">*</span></> : `${texto}*`
+  return <>{texto} <span className="text-danger">*</span></>
 }
 
 export function Opcoes({ label, opcoes, defaultValue, disabled, className, onValueChange }: { label: string; opcoes: string[]; defaultValue?: string; disabled?: boolean; className?: string; onValueChange?: (v: string) => void }) {
-  const r = useRefino()
   const id = React.useId()
   const obrigatorio = label.endsWith("*")
   const texto = obrigatorio ? label.slice(0, -1) : label
@@ -251,13 +232,14 @@ export function Opcoes({ label, opcoes, defaultValue, disabled, className, onVal
     el.addEventListener("invalid", marcar)
     return () => el.removeEventListener("invalid", marcar)
   }, [])
-  const erro = r && faltando && !disabled
-  // Refinamento: o FieldLabel aponta para o SelectTrigger, como na story do Field com Select (clicar no nome abre a lista).
+  const erro = faltando && !disabled
+  // O FieldLabel aponta para o SelectTrigger, como na story do Field com Select (clicar no nome abre a lista).
   return (
-    <Field className={className} data-disabled={disabled} data-invalid={erro || undefined}>
-      <FieldLabel htmlFor={r ? id : undefined}><Rotulo texto={texto} obrigatorio={obrigatorio} /></FieldLabel>
+    // Desabilitado, só o select apaga; o nome do campo mantém o aspecto normal.
+    <Field className={className} data-invalid={erro || undefined}>
+      <FieldLabel htmlFor={id}><Rotulo texto={texto} obrigatorio={obrigatorio} /></FieldLabel>
       <Select inputRef={entrada} required={obrigatorio} defaultValue={defaultValue} disabled={disabled} onValueChange={(v) => { setFaltando(false); onValueChange?.(v as string) }}>
-        <SelectTrigger className="w-full" id={r ? id : undefined} aria-label={r ? undefined : texto} aria-invalid={erro || undefined}><SelectValue placeholder="Selecione" /></SelectTrigger>
+        <SelectTrigger className="w-full" id={id} aria-invalid={erro || undefined}><SelectValue placeholder="Selecione" /></SelectTrigger>
         <SelectContent>
           <SelectGroup>{opcoes.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectGroup>
         </SelectContent>
